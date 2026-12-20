@@ -42,3 +42,15 @@ Tests Windows réussis, 9 tests Rust avec export réel du clip synthétique de 3
 Timeline.tsx, lib/timeline.ts, App.tsx, VideoPlayer.tsx, lib/project.ts et export.rs ajoutent une timeline, deux bornes, conservation ou suppression de la plage, annulation et recadrage centré original, 9:16, 16:9 ou carré. Les segments et les mots sont recalés, les plages sont enregistrées dans le projet. Historique limité aux 20 dernières coupes, réinitialisé par une édition de texte. Maximum 100 plages.
 
 Tests réussis, 16 moteur, 4 Node, 9 Rust, licences et compilation. Avec et sans piste audio, les plages 0–3 et 301–304 ont produit un MP4 carré de six secondes sur Windows. Vérifier sur Mac, sur des vidéos à cadence variable, et écouter la jonction des coupes. Le lecteur natif conserve sa barre source, la timeline affiche les temps montés.
+
+## M6 — Installateurs Windows et macOS avec FFmpeg partagé
+
+Le workflow .github/workflows/installers.yml et scripts/build-media.sh préparent des installateurs de test NSIS Windows x64 et DMG Mac Apple Silicon. Sources officielles de FFmpeg 8.1.4 avec SHA-256 épinglé, bibliothèques dynamiques, réseau FFmpeg désactivé et encodeurs natifs. Icône originale dans apps/desktop/app-icon.svg, déclinaisons Tauri et README utilisateur. Les artefacts restent dans Actions.
+
+Contrôles préalables, configuration YAML, archive et icône vérifiées. Vérifier les résultats des deux jobs d’empaquetage avant diffusion. À tester sur machines vierges, installation, lecture et export sans réseau. Aucun certificat public fourni. Avant publication commerciale, valider notices natives, droits H.264, signature de code, notarisation et configuration de signature des mises à jour.
+
+La compilation Windows de FFmpeg 8.1.4 nécessite explicitement D3D11VA avec Media Foundation quand la détection automatique est désactivée. Les tests de licences et de compilation de l’interface sont verts sur les cinq PR.
+
+La cible de compilation Mac est passée de 10.13 à 11.0 pour les API C++ de Whisper sur Apple Silicon. Les tests de compatibilité sur les anciennes versions de macOS restent nécessaires, les bibliothèques Homebrew peuvent exiger une version plus récente.
+
+Sur Mac, les neuf tests Rust passent. Le module Metal de Whisper emploie la fonction de disponibilité d’API de Clang. build.rs localise son archive via xcrun et la lie explicitement sur macOS pour la compilation finale.
