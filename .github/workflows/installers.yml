@@ -1,0 +1,69 @@
+name: Installateurs
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+  pull_request:
+    paths:
+      - scripts/build-media.sh
+      - .github/workflows/installers.yml
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2022
+            format: nsis
+          - os: macos-15
+            format: dmg
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 90
+    env:
+      CARGO_BUILD_JOBS: 3
+    steps:
+      - uses: actions/checkout@v4
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm licenses:check
+      - name: Installer les outils Windows
+        if: runner.os == 'Windows'
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: CLANG64
+          update: true
+          install: >-
+            make diffutils perl curl tar xz
+            mingw-w64-clang-x86_64-toolchain
+            mingw-w64-clang-x86_64-nasm
+            mingw-w64-clang-x86_64-libass
+            mingw-w64-clang-x86_64-pkgconf
+      - name: Compiler FFmpeg pour Media Foundation
+        if: runner.os == 'Windows'
+        shell: msys2 {0}
+        run: bash scripts/build-media.sh
+      - name: Compiler FFmpeg pour VideoToolbox
+        if: runner.os == 'macOS'
+        run: |
+          brew install libass pkg-config nasm dylibbundler
+          bash scripts/build-media.sh
+      - name: Tests natifs
+        run: cargo test --locked --lib --manifest-path apps/desktop/src-tauri/Cargo.toml
+      - name: Construire l’installateur de test
+        run: pnpm --filter desktop tauri build --bundles ${{ matrix.format }} --config src-tauri/media.conf.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Sous-titres-Auto-${{ matrix.os }}
+          if-no-files-found: error
+          path: |
+            apps/desktop/src-tauri/target/release/bundle/nsis/*.exe
+            apps/desktop/src-tauri/target/release/bundle/dmg/*.dmg
+            apps/desktop/src-tauri/runtime/ffmpeg-version.txt
+            apps/desktop/src-tauri/runtime/packages.txt
