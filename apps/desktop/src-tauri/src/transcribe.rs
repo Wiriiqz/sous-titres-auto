@@ -115,34 +115,19 @@ pub fn tokens_to_words(tokens: &[RawToken]) -> Vec<Word> {
     out
 }
 
-fn run(
-    app: &AppHandle,
-    video_path: &str,
-    model_id: &str,
+/// Cœur de la transcription, indépendant de Tauri (testable seul).
+pub fn transcribe_audio(
+    model: &std::path::Path,
+    audio: &[f32],
     language: Option<&str>,
+    on_progress: impl FnMut(i32) + 'static,
     cancel: Arc<AtomicBool>,
-) -> AppResult<Transcription> {
-    let emit = |stage: &'static str, percent: i32| {
-        let _ = app.emit("transcribe-progress", Progress { stage, percent });
-    };
-
-    let model = models::model_path(app, model_id)?;
-    if !model.is_file() {
-        return Err(AppError::msg("Le modèle n'est pas encore téléchargé."));
-    }
-
-    emit("audio", 0);
-    let audio = ffmpeg::extract_audio(video_path, &cancel)?;
-    let duration = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
-    emit("audio", 100);
-
-    emit("model", 0);
+) -> AppResult<(String, Vec<Word>, Vec<RawSegment>)> {
     let ctx = WhisperContext::new_with_params(
         model.to_str().ok_or_else(|| AppError::msg("Chemin du modèle invalide."))?,
         WhisperContextParameters::default(),
     )?;
     let mut state = ctx.create_state()?;
-    emit("model", 100);
 
     let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
     let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).min(8);
@@ -153,19 +138,13 @@ fn run(
     params.set_print_progress(false);
     params.set_print_realtime(false);
     params.set_print_timestamps(false);
-    {
-        let app = app.clone();
-        params.set_progress_callback_safe(move |p: i32| {
-            let _ = app.emit("transcribe-progress", Progress { stage: "transcribe", percent: p });
-        });
-    }
+    params.set_progress_callback_safe(on_progress);
     {
         let cancel = cancel.clone();
         params.set_abort_callback_safe(move || cancel.load(Ordering::Relaxed));
     }
 
-    emit("transcribe", 0);
-    let result = state.full(params, &audio);
+    let result = state.full(params, audio);
     if cancel.load(Ordering::Relaxed) {
         return Err(AppError::Cancelled);
     }
@@ -195,12 +174,44 @@ fn run(
             });
         }
     }
+    let language = whisper_rs::get_lang_str(state.full_lang_id_from_state()).unwrap_or("?").to_string();
+    Ok((language, tokens_to_words(&tokens), segments))
+}
 
-    let lang_id = state.full_lang_id_from_state();
-    let language = whisper_rs::get_lang_str(lang_id).unwrap_or("?").to_string();
+fn run(
+    app: &AppHandle,
+    video_path: &str,
+    model_id: &str,
+    language: Option<&str>,
+    cancel: Arc<AtomicBool>,
+) -> AppResult<Transcription> {
+    let emit = |stage: &'static str, percent: i32| {
+        let _ = app.emit("transcribe-progress", Progress { stage, percent });
+    };
+
+    let model = models::model_path(app, model_id)?;
+    if !model.is_file() {
+        return Err(AppError::msg("Le modèle n'est pas encore téléchargé."));
+    }
+
+    emit("audio", 0);
+    let audio = ffmpeg::extract_audio(video_path, &cancel)?;
+    let duration = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
+    emit("model", 0);
+
+    let progress_app = app.clone();
+    let (language, words, segments) = transcribe_audio(
+        &model,
+        &audio,
+        language,
+        move |p| {
+            let _ = progress_app.emit("transcribe-progress", Progress { stage: "transcribe", percent: p });
+        },
+        cancel,
+    )?;
     emit("transcribe", 100);
 
-    Ok(Transcription { language, duration, words: tokens_to_words(&tokens), segments })
+    Ok(Transcription { language, duration, words, segments })
 }
 
 /// Lance la transcription d'une vidéo. Émet l'événement `transcribe-progress`.
@@ -263,6 +274,28 @@ mod tests {
         let words = tokens_to_words(&[tok(b" a", 0, 50), tok(b" b", 40, 45)]);
         assert!(words[1].start >= words[0].end);
         assert!(words[1].end >= words[1].start);
+    }
+
+    /// Test de bout en bout avec un vrai modèle (ignoré par défaut) :
+    /// WHISPER_TEST_MODEL=ggml-base.bin WHISPER_TEST_VIDEO=video.mp4 cargo test -- --ignored --nocapture
+    #[test]
+    #[ignore]
+    fn end_to_end_real_model() {
+        let model = std::env::var("WHISPER_TEST_MODEL").expect("WHISPER_TEST_MODEL");
+        let video = std::env::var("WHISPER_TEST_VIDEO").expect("WHISPER_TEST_VIDEO");
+        let cancel = Arc::new(AtomicBool::new(false));
+        let audio = ffmpeg::extract_audio(&video, &cancel).unwrap();
+        let t = std::time::Instant::now();
+        let (lang, words, segments) =
+            transcribe_audio(std::path::Path::new(&model), &audio, None, |_| {}, cancel).unwrap();
+        println!("langue={lang} durée audio={:.1}s calcul={:.1}s", audio.len() as f64 / 16000.0, t.elapsed().as_secs_f64());
+        for s in &segments {
+            println!("[{:.2} - {:.2}] {}", s.start, s.end, s.text);
+        }
+        for w in &words {
+            println!("  {:>6.2} {:>6.2} {:.2} {}", w.start, w.end, w.confidence, w.text);
+        }
+        assert!(!words.is_empty());
     }
 
     #[test]
