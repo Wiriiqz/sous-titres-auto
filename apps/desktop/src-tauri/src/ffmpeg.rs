@@ -20,7 +20,7 @@ fn exe_name() -> &'static str {
 }
 
 pub fn locate() -> AppResult<PathBuf> {
-    #[cfg(debug_assertions)]
+    #[cfg(any(debug_assertions, test))]
     if let Some(p) = std::env::var_os("SOUS_TITRES_FFMPEG") {
         return Ok(PathBuf::from(p));
     }
@@ -33,7 +33,7 @@ pub fn locate() -> AppResult<PathBuf> {
             return Ok(bundled);
         }
     }
-    if !cfg!(debug_assertions) {
+    if !cfg!(any(debug_assertions, test)) {
         return Err(AppError::msg(
             "FFmpeg est absent. Réinstalle l’application.",
         ));
@@ -45,39 +45,58 @@ pub fn locate() -> AppResult<PathBuf> {
         .ok_or_else(|| AppError::msg("ffmpeg est introuvable. Réinstalle l'application."))
 }
 
-pub fn command() -> AppResult<Command> {
-    #[allow(unused_mut)]
-    let mut cmd = Command::new(locate()?);
-    #[cfg(windows)]
-    {
-        use std::os::windows::process::CommandExt;
-        const CREATE_NO_WINDOW: u32 = 0x0800_0000;
-        cmd.creation_flags(CREATE_NO_WINDOW);
-    }
-    let version = cmd.arg("-version").output()?;
-    let build = String::from_utf8_lossy(&version.stdout);
-    if !version.status.success()
-        || !build.contains("--enable-shared")
-        || [
+#[cfg(any(test, not(debug_assertions)))]
+fn distribution_allowed(version: &str) -> bool {
+    let Some(config) = version
+        .lines()
+        .find_map(|line| line.trim().strip_prefix("configuration:"))
+    else {
+        return false;
+    };
+    config
+        .split_whitespace()
+        .any(|flag| flag == "--enable-shared")
+        && ![
             "--enable-gpl",
             "--enable-nonfree",
             "--enable-libx264",
             "--enable-libopenh264",
+            "--disable-shared",
         ]
         .iter()
-        .any(|flag| build.contains(flag))
-    {
-        return Err(AppError::msg(
-            "FFmpeg incompatible. Utilise la version LGPL à bibliothèques partagées fournie avec l’application.",
-        ));
-    }
-    let mut ffmpeg = Command::new(cmd.get_program());
+        .any(|flag| config.contains(flag))
+}
+
+fn process(path: &std::path::Path) -> Command {
+    #[allow(unused_mut)]
+    let mut cmd = Command::new(path);
     #[cfg(windows)]
     {
         use std::os::windows::process::CommandExt;
-        ffmpeg.creation_flags(0x0800_0000);
+        cmd.creation_flags(0x0800_0000);
     }
-    Ok(ffmpeg)
+    cmd
+}
+
+pub fn command() -> AppResult<Command> {
+    let path = locate()?;
+    #[cfg(any(debug_assertions, test))]
+    eprintln!(
+        "Attention : FFmpeg de développement sans contrôle de distribution ({})",
+        path.display()
+    );
+    #[cfg(all(not(debug_assertions), not(test)))]
+    {
+        let version = process(&path).arg("-version").output()?;
+        if !version.status.success()
+            || !distribution_allowed(&String::from_utf8_lossy(&version.stdout))
+        {
+            return Err(AppError::msg(
+                "FFmpeg incompatible. Réinstalle la version LGPL à bibliothèques partagées fournie avec l’application.",
+            ));
+        }
+    }
+    Ok(process(&path))
 }
 
 // Cinq minutes de PCM mono, soit environ 19 Mo, indépendamment de la durée.
@@ -209,6 +228,23 @@ pub fn stream_audio(
 #[cfg(test)]
 mod tests {
     use super::*;
+    #[test]
+    fn production_configuration() {
+        let ok =
+            "ffmpeg version 8\r\nconfiguration: --enable-shared --disable-libx264 --enable-libass";
+        assert!(distribution_allowed(ok));
+        for flag in [
+            "--enable-gpl",
+            "--enable-nonfree",
+            "--enable-libx264",
+            "--enable-libopenh264",
+            "--disable-shared",
+        ] {
+            assert!(!distribution_allowed(&format!("{ok} {flag}")));
+        }
+        assert!(!distribution_allowed("configuration: --enable-static"));
+        assert!(!distribution_allowed(""));
+    }
     #[test]
     fn two_hours_bounded() {
         let mut blocks = 0;

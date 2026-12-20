@@ -144,9 +144,16 @@ fn transcribe_audio(
     params.set_print_realtime(false);
     params.set_print_timestamps(false);
     params.set_progress_callback_safe(on_progress);
-    {
-        let cancel = cancel.clone();
-        params.set_abort_callback_safe(move || cancel.load(Ordering::Relaxed));
+    // whisper-rs 0.16 interprète le double Box du callback d'arrêt comme la
+    // fermeture elle-même. Passer directement le drapeau atomique à whisper.cpp.
+    unsafe extern "C" fn aborted(data: *mut std::ffi::c_void) -> bool {
+        unsafe { &*data.cast::<AtomicBool>() }.load(Ordering::Relaxed)
+    }
+    // SAFETY: cancel reste vivant jusqu'au retour synchrone de full. Le
+    // callback ne conserve pas le pointeur et ne fait qu'une lecture atomique.
+    unsafe {
+        params.set_abort_callback_user_data(Arc::as_ptr(&cancel).cast_mut().cast());
+        params.set_abort_callback(Some(aborted));
     }
 
     let result = state.full(params, audio);
@@ -188,6 +195,17 @@ fn transcribe_audio(
         .unwrap_or("?")
         .to_string();
     Ok((language, tokens_to_words(&tokens), segments))
+}
+
+fn align_block(part: &mut [Word], raw: &mut [RawSegment], offset: f64, length: f64) {
+    for w in part {
+        w.start = offset + w.start.clamp(0.0, length);
+        w.end = offset + w.end.clamp(0.0, length);
+    }
+    for seg in raw {
+        seg.start = offset + seg.start.clamp(0.0, length);
+        seg.end = offset + seg.end.clamp(0.0, length);
+    }
 }
 
 fn run(
@@ -245,14 +263,7 @@ fn run(
             detected = lang;
         }
         let length = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
-        for w in &mut part {
-            w.start = offset + w.start.clamp(0.0, length);
-            w.end = offset + w.end.clamp(0.0, length);
-        }
-        for seg in &mut raw {
-            seg.start = offset + seg.start.clamp(0.0, length);
-            seg.end = offset + seg.end.clamp(0.0, length);
-        }
+        align_block(&mut part, &mut raw, offset, length);
         words.extend(part);
         segments.extend(raw);
         offset += length;
@@ -339,7 +350,7 @@ mod tests {
     }
 
     /// Test de bout en bout avec un vrai modèle (ignoré par défaut) :
-    /// WHISPER_TEST_MODEL=ggml-base.bin WHISPER_TEST_VIDEO=video.mp4 cargo test -- --ignored --nocapture
+    /// WHISPER_TEST_MODEL=ggml-base.bin WHISPER_TEST_VIDEO=video.mp4 cargo test --lib -- --ignored --nocapture
     #[test]
     #[ignore]
     fn end_to_end_real_model() {
@@ -348,9 +359,38 @@ mod tests {
         let cancel = Arc::new(AtomicBool::new(false));
         let ctx =
             WhisperContext::new_with_params(&model, WhisperContextParameters::default()).unwrap();
+        let video = std::path::absolute(video).unwrap();
         let mut count = 0;
-        ffmpeg::stream_audio(&video, &cancel, |audio| {
-            let (_, words, _) = transcribe_audio(&ctx, audio, None, |_| {}, cancel.clone())?;
+        let mut offset = 0.0;
+        let mut previous_word = 0.0;
+        let mut previous_segment = 0.0;
+        ffmpeg::stream_audio(video.to_str().unwrap(), &cancel, |audio| {
+            let (lang, mut words, mut segments) =
+                transcribe_audio(&ctx, audio, None, |_| {}, cancel.clone())?;
+            let length = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
+            align_block(&mut words, &mut segments, offset, length);
+            println!("Bloc {offset:.2} s, langue détectée : {lang}");
+            for seg in segments {
+                println!("[{:.2} – {:.2}] {}", seg.start, seg.end, seg.text);
+                assert!(
+                    seg.start >= previous_segment
+                        && seg.start >= offset
+                        && seg.end >= seg.start
+                        && seg.end <= offset + length
+                );
+                previous_segment = seg.end;
+            }
+            for w in &words {
+                println!("  {:.2} – {:.2} {}", w.start, w.end, w.text);
+                assert!(
+                    w.start >= previous_word
+                        && w.start >= offset
+                        && w.end >= w.start
+                        && w.end <= offset + length
+                );
+                previous_word = w.end;
+            }
+            offset += length;
             count += words.len();
             Ok(())
         })
