@@ -4,13 +4,14 @@
   "version": "0.1.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc && vite build",
+    "dev": "pnpm --filter @app/subtitle-core build && vite",
+    "build": "pnpm --filter @app/subtitle-core build && tsc && vite build",
     "preview": "vite preview",
     "tauri": "tauri",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "pnpm --filter @app/subtitle-core build && tsc --noEmit"
   },
   "dependencies": {
+    "@app/subtitle-core": "workspace:*",
     "react": "^19.1.0",
     "react-dom": "^19.1.0",
     "@tauri-apps/api": "^2",

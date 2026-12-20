@@ -1,3 +1,4 @@
+mod project;
 mod updates;
 mod error;
 mod ffmpeg;
@@ -11,6 +12,9 @@ pub fn run() {
         .plugin(tauri_plugin_dialog::init())
         .manage(transcribe::TranscribeState::default())
         .invoke_handler(tauri::generate_handler![
+            project::save_text,
+            project::open_project,
+            project::preview_ass,
             updates::check_update,
             models::list_models,
             models::download_model,

@@ -17,6 +17,9 @@ importers:
 
   apps/desktop:
     dependencies:
+      '@app/subtitle-core':
+        specifier: workspace:*
+        version: link:../../packages/subtitle-core
       '@tauri-apps/api':
         specifier: ^2
         version: 2.13.0

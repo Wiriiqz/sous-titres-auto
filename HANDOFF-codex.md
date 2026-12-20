@@ -24,3 +24,9 @@ Ajouter @app/subtitle-core avec workspace:* à l’application et construire le 
 Dans src-tauri/src/ffmpeg.rs, la configuration partagée LGPL est obligatoire uniquement en production. En développement et en test, le binaire local est accepté avec avertissement. Dans transcribe.rs, le test réel accepte les chemins relatifs et vérifie les temps globaux des mots et segments. Correction du rappel d’annulation de whisper-rs 0.16 qui interrompait l’encodage sur le modèle réel.
 
 Sous Windows, 7 tests Rust passent et le test ignoré a été exécuté séparément avec ggml-base et 310 secondes de vidéo synthétique en français. Deux blocs vérifiés. À contrôler manuellement sur macOS et avec une phrase continue traversant la coupure de cinq minutes. Aucun binaire de développement inclus.
+
+## M3 — Éditeur, styles et projets locaux
+
+App.tsx, Editor.tsx, VideoPlayer.tsx, lib/project.ts et project.rs ajoutent édition des textes et temps, recherche, ajout et suppression, cinq styles, export SRT/VTT et projets .stproj. Le projet référence le fichier source local. Les corrections retirent les temps de mots devenus obsolètes. Rendu libass à la pause, approximation CSS pendant la lecture. Cette branche intègre directement subtitle-core depuis la PR commerciale et recoupe le travail de claude/m1-subtitle-core.
+
+Tests Windows réussis, 16 moteur, 7 Rust et 2 Node. Compilation, audit et production réelle d’une image ASS transparente vérifiés. À vérifier manuellement, la réouverture sur les deux OS, les substitutions de polices et la fluidité sur PC modeste.

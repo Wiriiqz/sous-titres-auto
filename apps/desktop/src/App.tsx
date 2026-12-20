@@ -3,114 +3,250 @@ import { useCallback, useRef, useState } from "react";
 import { ImportScreen } from "./components/ImportScreen";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { TranscribePanel } from "./components/TranscribePanel";
-import type { Transcription } from "./lib/transcription";
-import { formatDuration, isVideoPath, pickVideo, toLoadedVideo, type LoadedVideo } from "./lib/video";
+import { invoke } from "@tauri-apps/api/core";
+import {
+  DEFAULT_STYLE,
+  segmentWords,
+  toSRT,
+  toVTT,
+  type VideoInfo,
+  type Segment,
+} from "@app/subtitle-core";
+import { parseProject, type Project } from "./lib/project";
+import { Editor, StylePanel } from "./components/Editor";
+import {
+  formatDuration,
+  isVideoPath,
+  pickVideo,
+  toLoadedVideo,
+  type LoadedVideo,
+} from "./lib/video";
 import { useFileDrop } from "./lib/useFileDrop";
 import "./App.css";
 
-type Tab = "subtitles" | "edit";
+const tabs = ["Transcrire", "Segments", "Style"] as const;
+type Tab = (typeof tabs)[number];
+const emptyInfo = { width: 1920, height: 1080, duration: 0 };
 
 export default function App() {
   const [video, setVideo] = useState<LoadedVideo | null>(null);
-  const [duration, setDuration] = useState<number>(NaN);
-  const [error, setError] = useState<string | null>(null);
-  const [tab, setTab] = useState<Tab>("subtitles");
-  const [transcription, setTranscription] = useState<Transcription | null>(null);
-  const [currentTime, setCurrentTime] = useState(0);
+  const [info, metadata] = useState<VideoInfo>(emptyInfo);
+  const [items, setItems] = useState<Segment[]>([]);
+  const [style, setStyle] = useState(DEFAULT_STYLE);
+  const [tab, select] = useState<Tab>("Transcrire");
+  const [time, tick] = useState(0);
+  const [error, fail] = useState("");
+  const [notice, notify] = useState("");
+  const [dirty, mark] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
 
-  const load = useCallback((next: LoadedVideo) => {
-    setError(null);
-    setDuration(NaN);
-    setTranscription(null);
-    setCurrentTime(0);
-    setVideo(next);
-  }, []);
-
-  const handlePick = useCallback(async () => {
-    try {
-      const picked = await pickVideo();
-      if (picked) load(picked);
-    } catch {
-      setError("Impossible d’ouvrir le fichier. Vérifie les droits de lecture.");
-    }
-  }, [load]);
-
-  const handleDrop = useCallback(
-    (paths: string[]) => {
-      const first = paths.find(isVideoPath);
-      if (first) {
-        try { load(toLoadedVideo(first)); }
-        catch { setError("Sélectionne un fichier vidéo local."); }
-      }
-      else setError("Ce fichier n'est pas une vidéo prise en charge.");
+  function change(next: Segment[]) {
+    setItems(next);
+    mark(true);
+    notify("");
+  }
+  function seek(t: number) {
+    if (videoRef.current) videoRef.current.currentTime = t;
+    tick(t);
+  }
+  const load = useCallback(
+    (path: string, project?: Project) => {
+      if (!isVideoPath(path)) throw Error();
+      if (
+        dirty &&
+        !window.confirm(
+          "Remplacer le projet sans enregistrer les modifications ?",
+        )
+      )
+        return;
+      const next = toLoadedVideo(path);
+      if (video?.path !== path) metadata(emptyInfo);
+      else if (videoRef.current) videoRef.current.currentTime = 0;
+      setVideo(next);
+      setItems(project?.segments ?? []);
+      setStyle(project?.style ?? DEFAULT_STYLE);
+      select(project ? "Segments" : "Transcrire");
+      tick(0);
+      mark(false);
+      fail("");
+      notify("");
     },
-    [load],
+    [dirty, video],
+  );
+  const hovering = useFileDrop(
+    useCallback(
+      (paths: string[]) => {
+        try {
+          load(paths[0]);
+        } catch {
+          fail("Glisse une vidéo locale compatible.");
+        }
+      },
+      [load],
+    ),
   );
 
-  const hovering = useFileDrop(handleDrop);
-
-  const currentCaption =
-    transcription?.segments.find((s) => currentTime >= s.start && currentTime < s.end)?.text ?? null;
-
-  if (!video) {
-    return <><About home /><ImportScreen hovering={hovering} error={error} onPick={handlePick} /></>;
+  async function pick(project = false) {
+    try {
+      if (project) {
+        const raw = await invoke<string | null>("open_project");
+        if (raw) {
+          const p = parseProject(raw);
+          load(p.path, p);
+        }
+      } else {
+        const file = await pickVideo();
+        if (file) load(file.path);
+      }
+    } catch {
+      fail(
+        project
+          ? "Projet invalide ou inaccessible. Vérifie le fichier .stproj."
+          : "Impossible d’ouvrir cette vidéo locale.",
+      );
+    }
   }
-
+  const sorted = [...items].sort((a, b) => a.start - b.start);
+  const valid = sorted.every((c) => c.text.trim() && c.end > c.start);
+  async function save(ext: "stproj" | "srt" | "vtt") {
+    if (!video) return;
+    fail("");
+    notify("");
+    if (ext !== "stproj" && (!valid || !items.length)) {
+      fail("Vérifie les textes et les durées des segments.");
+      return;
+    }
+    const project: Project = {
+      version: 1,
+      path: video.path,
+      segments: sorted,
+      style,
+    };
+    const contents =
+      ext === "stproj"
+        ? JSON.stringify(project)
+        : ext === "srt"
+          ? toSRT(sorted)
+          : toVTT(sorted);
+    try {
+      if (await invoke<boolean>("save_text", { ext, contents })) {
+        if (ext === "stproj") mark(false);
+        notify("Fichier ." + ext + " enregistré.");
+      }
+    } catch {
+      fail(
+        "Enregistrement impossible. Vérifie l’extension et les droits du dossier.",
+      );
+    }
+  }
+  if (!video)
+    return (
+      <>
+        <About home />
+        <button className="btn open-project" onClick={() => pick(true)}>
+          Ouvrir un projet
+        </button>
+        <ImportScreen hovering={hovering} error={error} onPick={() => pick()} />
+      </>
+    );
+  const cue = items.find((c) => time >= c.start && time < c.end);
   return (
     <div className="app">
       <header className="topbar">
-        <span className="topbar__title" title={video.path}>
-          {video.name} · {formatDuration(duration)}
-        </span>
-        <nav className="tabs">
-          <button className={tab === "subtitles" ? "tab tab--active" : "tab"} onClick={() => setTab("subtitles")}>
-            Sous-titres
-          </button>
-          <button className={tab === "edit" ? "tab tab--active" : "tab"} onClick={() => setTab("edit")}>
-            Montage
-          </button>
-        </nav>
-        <div className="topbar__actions">
-          <About />
-          <button className="btn" onClick={handlePick}>
-            Changer de vidéo
-          </button>
-          <button className="btn btn--primary" disabled title="Arrive à l'étape M4">
-            Exporter
-          </button>
-        </div>
+        <strong className="topbar__title" title={video.path}>
+          {dirty ? "• " : ""}
+          {video.name}
+        </strong>
+        <button className="btn" onClick={() => pick()}>
+          Vidéo
+        </button>
+        <button className="btn" onClick={() => pick(true)}>
+          Ouvrir
+        </button>
+        <button className="btn" onClick={() => save("stproj")}>
+          Enregistrer
+        </button>
+        <button className="btn" onClick={() => save("srt")}>
+          SRT
+        </button>
+        <button className="btn" onClick={() => save("vtt")}>
+          VTT
+        </button>
+        <About />
       </header>
-
       <main className="workspace">
         <section className="workspace__stage">
           <VideoPlayer
-            ref={videoRef}
+            video={videoRef}
             src={video.src}
-            onLoaded={setDuration}
-            onTimeUpdate={setCurrentTime}
-            caption={currentCaption}
-            onError={() => setError("Cette vidéo ne peut pas être lue ici. Essaie un MP4 (H.264).")}
+            cue={cue}
+            style={style}
+            time={time}
+            info={info}
+            onTime={tick}
+            onLoaded={metadata}
+            onError={() =>
+              fail(
+                "Lecture impossible. Vérifie le chemin de la vidéo ou utilise un MP4 compatible.",
+              )
+            }
           />
-          {error && <p className="banner banner--error">{error}</p>}
+          <div className="row meta">
+            <span>
+              {formatDuration(time)} / {formatDuration(info.duration)}
+            </span>
+            <span>
+              {info.width} × {info.height} · {items.length} segments
+            </span>
+          </div>
+          {error && (
+            <p
+              className="banner banner--error"
+              onClick={() => fail("")}
+              role="alert"
+            >
+              {error}
+            </p>
+          )}
+          {notice && <p role="status">{notice}</p>}
         </section>
-
         <aside className="workspace__panel">
-          {tab === "subtitles" ? (
+          <nav className="tabs">
+            {tabs.map((t) => (
+              <button
+                key={t}
+                className={tab === t ? "tab tab--active" : "tab"}
+                onClick={() => select(t)}
+              >
+                {t}
+              </button>
+            ))}
+          </nav>
+          <div hidden={tab !== "Transcrire"}>
             <TranscribePanel
+              key={video.path}
               videoPath={video.path}
-              transcription={transcription}
-              currentTime={currentTime}
-              onResult={setTranscription}
-              onSeek={(t) => {
-                if (videoRef.current) videoRef.current.currentTime = t;
+              transcription={null}
+              currentTime={time}
+              onSeek={seek}
+              onResult={(result) => {
+                change(segmentWords(result.words, style));
+                select("Segments");
               }}
             />
-          ) : (
-            <>
-              <h2>Montage</h2>
-              <p className="muted">Couper, supprimer des passages et changer le format (9:16, 16:9) arriveront ici.</p>
-            </>
+          </div>
+          {tab === "Segments" && (
+            <Editor items={items} seek={seek} time={time} change={change} />
+          )}
+          {tab === "Style" && (
+            <StylePanel
+              style={style}
+              change={(v) => {
+                mark(true);
+                setStyle(v);
+                notify("");
+              }}
+            />
           )}
         </aside>
       </main>
