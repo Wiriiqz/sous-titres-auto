@@ -69,3 +69,11 @@ Tests locaux réussis sous Windows avec 17 tests Rust dont rotation, lecture des
 - Sur Windows x64 sans AVX2, vérifier le message et le bouton désactivé.
 - Interrompre le processus pendant une transcription de test puis relancer. Ouvrir le dossier des journaux depuis l’alerte, quitter normalement et vérifier que l’alerte ne revient plus.
 - Dans « À propos », copier le diagnostic sous Windows et macOS. Vérifier la configuration et les 50 dernières lignes, sans dossier vidéo ni texte de sous-titres. Le nom de fichier peut être sensible, relire avant partage.
+
+### PR n° 8 — Stabilité des verrous du journal
+
+Le journal et le témoin de session libèrent explicitement leur verrou avec File::unlock avant la fermeture du descripteur. Sous Unix, une copie héritée entre fork et exec pouvait prolonger le verrou après la fermeture du descripteur d’origine. La suppression du témoin reste réservée à la fermeture normale ou au traitement d’une session interrompue au démarrage.
+
+Le test d’origine reste actif et inchangé. Le nouveau test duplicated_descriptors_do_not_prolong_locks conserve les deux copies ouvertes avec try_clone et vérifie que le journal et le témoin peuvent être repris. Aucun délai ajouté, aucune sérialisation des tests.
+
+**20 exécutions consécutives de `cargo test --lib` réussies** dans apps/desktop/src-tauri, sous Windows x64, avec le parallélisme par défaut et l’export réel FFmpeg activé. Chaque passage compte 18 réussites et 0 échec, soit 360 réussites. Seul end_to_end_real_model reste ignoré par défaut comme auparavant. Les deux tests de régression sont passés 20 fois chacun. Le scénario fork/exec natif reste à confirmer sous Unix.

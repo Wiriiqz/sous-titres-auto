@@ -10,10 +10,19 @@ const LIMIT: u64 = 1_000_000;
 
 pub(super) struct Journal(pub PathBuf);
 
-// Un verrou de fichier fonctionne aussi entre deux instances de l'application.
-// Chaque acquisition a son propre descripteur, libéré même en cas d'erreur.
+// Sous Unix, entre fork et exec, un enfant peut encore détenir une copie
+// du descripteur. Fermer notre copie ne suffit alors pas à libérer flock.
+// Déverrouiller explicitement la description ouverte, même en cas d'erreur.
+struct LockedFile(File);
+
+impl Drop for LockedFile {
+    fn drop(&mut self) {
+        let _ = self.0.unlock();
+    }
+}
+
 impl Journal {
-    fn lock(&self) -> io::Result<File> {
+    fn lock(&self) -> io::Result<LockedFile> {
         let file = OpenOptions::new()
             .create(true)
             .truncate(false)
@@ -21,7 +30,7 @@ impl Journal {
             .write(true)
             .open(self.0.join(".journal.lock"))?;
         file.lock()?;
-        Ok(file)
+        Ok(LockedFile(file))
     }
 
     fn path(&self, n: usize) -> PathBuf {
@@ -107,6 +116,7 @@ impl Journal {
                 .open(entry.path())?;
             match marker.try_lock() {
                 Ok(()) => {
+                    marker.unlock()?;
                     drop(marker);
                     fs::remove_file(entry.path())?;
                     previous = true;
@@ -120,7 +130,8 @@ impl Journal {
             .join(format!(".session-{}.pending", std::process::id()));
         let handle = File::create_new(&path)?;
         handle.lock()?;
-        handle.sync_all()?;
+        let handle = LockedFile(handle);
+        handle.0.sync_all()?;
         Ok((Session { path, handle }, previous))
     }
 }
@@ -135,7 +146,7 @@ fn is_marker(path: &Path) -> bool {
 
 pub(super) struct Session {
     path: PathBuf,
-    handle: File,
+    handle: LockedFile,
 }
 impl Session {
     // Ne jamais effacer depuis Drop : une panique peut dérouler la pile.
@@ -205,6 +216,32 @@ mod tests {
         assert!(!previous);
         third.finish(&log).unwrap();
     }
+    #[test]
+    fn duplicated_descriptors_do_not_prolong_locks() {
+        let dir = tempfile::tempdir().unwrap();
+        let log = Journal(dir.path().into());
+        // try_clone garde la même description ouverte, comme après fork.
+        // Garder les copies vivantes jusqu'après les deux réacquisitions.
+        let guard = log.lock().unwrap();
+        let journal_copy = guard.0.try_clone().unwrap();
+        drop(guard);
+        let probe = OpenOptions::new()
+            .read(true)
+            .write(true)
+            .open(dir.path().join(".journal.lock"))
+            .unwrap();
+        probe.try_lock().unwrap();
+        probe.unlock().unwrap();
+
+        let (first, _) = log.begin().unwrap();
+        let session_copy = first.handle.0.try_clone().unwrap();
+        drop(first);
+        let (second, previous) = log.begin().unwrap();
+        assert!(previous);
+        second.finish(&log).unwrap();
+        drop((journal_copy, session_copy));
+    }
+
     #[test]
     fn another_live_process_is_not_a_crash() {
         let dir = tempfile::tempdir().unwrap();
