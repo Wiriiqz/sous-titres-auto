@@ -3,10 +3,15 @@
   "private": true,
   "version": "0.1.0",
   "scripts": {
+    "licenses:check": "node scripts/licenses.mjs",
     "dev": "pnpm --filter desktop tauri dev",
     "build": "pnpm --filter desktop tauri build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck"
   },
-  "packageManager": "pnpm@9.15.0"
+  "packageManager": "pnpm@9.15.0",
+  "pnpm": { "overrides": { "lightningcss": "-" } },
+  "devDependencies": {
+    "yaml": "^2.9.1"
+  }
 }

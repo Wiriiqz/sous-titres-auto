@@ -72,9 +72,10 @@ describe('Formats', () => {
 })
 
 it('échappe les deux niveaux du filtre, sans shell', () => {
-  const args = buildBurnInArgs({ input: 'a b.mp4', assPath: "C:\\Mes vidéos\\l'été.ass", output: 'out.mp4' })
-  expect(args).toEqual(['-i', 'a b.mp4', '-vf', "ass='C\\:/Mes vidéos/l\\'\\''été.ass'",
-    '-c:v', 'libx264', '-crf', '20', '-preset', 'medium', '-c:a', 'copy', '-y', 'out.mp4'])
+  const args = buildBurnInArgs({ platform: 'windows', input: 'a b.mp4', assPath: "C:\\Mes vidéos\\l'été.ass", output: 'out.mp4' })
+  expect(args).toEqual(['-nostdin', '-protocol_whitelist', 'file', '-i', 'a b.mp4', '-vf', "ass='C\\:/Mes vidéos/l\\'\\''été.ass'",
+    '-c:v', 'h264_mf', '-b:v', '8000k', '-pix_fmt', 'yuv420p',
+    '-map', '0:v:0', '-map', '0:a:0?', '-c:a', 'aac', '-y', 'out.mp4'])
 })
 
 it('décale les mots, borne à zéro et conserve la source', () => {
@@ -90,4 +91,10 @@ it('supprime, raccourcit et recale les segments et les mots', () => {
   expect(result[0]).toMatchObject({ start: 0, end: 2, text: 'Ça, bien?' })
   expect(result[0].words?.[1].start).toBe(1)
   expect(result[1]).toMatchObject({ start: 3, end: 4 })
+})
+
+it('sélectionne VideoToolbox et refuse les sources réseau', () => {
+  const options = { platform: 'macos', input: 'a.mov', assPath: 'a.ass', output: 'b.mp4' } as const
+  expect(buildBurnInArgs(options)).toContain('h264_videotoolbox')
+  expect(() => buildBurnInArgs({ ...options, input: 'https://exemple.com/a' })).toThrow(/local/)
 })

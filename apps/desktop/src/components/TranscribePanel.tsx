@@ -32,15 +32,19 @@ export function TranscribePanel({ videoPath, transcription, currentTime, onResul
   const [progress, setProgress] = useState<TranscribeProgress | null>(null);
   const [error, setError] = useState<string | null>(null);
 
-  const refreshModels = () => listModels().then(setModels).catch((e) => setError(String(e)));
+  const refreshModels = () => listModels().then(setModels).catch(() => setError("Impossible de lire la liste des modèles."));
 
   useEffect(() => {
     refreshModels();
     const subs = [
       onTranscribeProgress(setProgress),
-      onDownloadProgress((p) => setDownload(p.total ? Math.round((p.downloaded / p.total) * 100) : null)),
+      onDownloadProgress((p) => setDownload(p.total ? Math.round((p.downloaded / p.total) * 100) : 0)),
     ];
-    return () => subs.forEach((s) => s.then((un) => un()));
+    const listeners = subs.map(s => s.catch(() => {
+      setError("Suivi de la progression indisponible.");
+      return () => {};
+    }));
+    return () => listeners.forEach(s => void s.then(un => un()));
   }, []);
 
   const selected = models.find((m) => m.id === model);
@@ -113,7 +117,7 @@ export function TranscribePanel({ videoPath, transcription, currentTime, onResul
           <div className="progress__bar">
             <div style={{ width: `${progress.stage === "transcribe" ? progress.percent : 3}%` }} />
           </div>
-          <button className="btn btn--block" onClick={() => cancelTranscription()}>
+          <button className="btn btn--block" onClick={() => void cancelTranscription().catch(() => setError("Annulation impossible."))}>
             Annuler
           </button>
         </div>

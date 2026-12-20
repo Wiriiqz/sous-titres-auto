@@ -19,4 +19,8 @@ Sous Windows avec Node 24 et pnpm 11, `pnpm --filter @app/subtitle-core test` r�
 
 Ajouter @app/subtitle-core avec workspace:* à l’application et construire le paquet avant l’import. Brancher les mots Whisper en secondes, l’éditeur et les exports. Écrire le fichier ASS temporaire en UTF-8 côté application.
 
-Tester le rendu MP4 sous Windows et macOS, y compris les chemins avec espaces et apostrophes. Le FFmpeg local de SteelSeries ne fournit ni ass ni libx264. Vérifier ces deux capacités sur la distribution prévue et valider le choix de libx264 avec la contrainte LGPL avant diffusion. Aucun export vidéo réel n’a été exécuté.
+## Corriger les tests Whisper et réserver le contrôle FFmpeg à la production
+
+Dans src-tauri/src/ffmpeg.rs, la configuration partagée LGPL est obligatoire uniquement en production. En développement et en test, le binaire local est accepté avec avertissement. Dans transcribe.rs, le test réel accepte les chemins relatifs et vérifie les temps globaux des mots et segments. Correction du rappel d’annulation de whisper-rs 0.16 qui interrompait l’encodage sur le modèle réel.
+
+Sous Windows, 7 tests Rust passent et le test ignoré a été exécuté séparément avec ggml-base et 310 secondes de vidéo synthétique en français. Deux blocs vérifiés. À contrôler manuellement sur macOS et avec une phrase continue traversant la coupure de cinq minutes. Aucun binaire de développement inclus.

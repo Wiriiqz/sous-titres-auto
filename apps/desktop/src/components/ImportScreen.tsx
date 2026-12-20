@@ -9,7 +9,7 @@ export function ImportScreen({ hovering, error, onPick }: Props) {
     <div className={`import ${hovering ? "import--hover" : ""}`}>
       <div className="import__box">
         <h1>Ajoute des sous-titres à ta vidéo</h1>
-        <p>Gratuit, sans filigrane, et tout reste sur ton ordinateur.</p>
+        <p>Tes vidéos restent sur ton ordinateur. Transcription locale, sans filigrane.</p>
         <button className="btn btn--primary" onClick={onPick}>
           Choisir une vidéo
         </button>

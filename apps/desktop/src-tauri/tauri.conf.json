@@ -20,7 +20,8 @@
       }
     ],
     "security": {
-      "csp": null,
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; media-src 'self' asset: http://asset.localhost https://asset.localhost blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+      "devCsp": "default-src 'self' 'unsafe-inline' ipc: http://ipc.localhost asset: http://asset.localhost ws://localhost:1420",
       "assetProtocol": {
         "enable": true,
         "scope": [
@@ -29,6 +30,7 @@
       }
     }
   },
+  "plugins": { "updater": { "pubkey": "", "requireSignedVersion": true } },
   "bundle": {
     "active": true,
     "targets": "all",
