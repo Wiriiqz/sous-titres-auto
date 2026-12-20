@@ -13,7 +13,7 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - run: pnpm licenses:check
-      - run: node --test scripts/licensing.test.mjs
       - run: pnpm --filter @app/subtitle-core test
       - run: pnpm --filter @app/subtitle-core build
+      - run: node --test scripts/*.test.mjs
       - run: pnpm --filter desktop build

@@ -20,8 +20,8 @@
       }
     ],
     "security": {
-      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; media-src 'self' asset: http://asset.localhost https://asset.localhost blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
-      "devCsp": "default-src 'self' 'unsafe-inline' ipc: http://ipc.localhost asset: http://asset.localhost ws://localhost:1420",
+      "csp": "default-src 'self'; connect-src 'self' ipc: http://ipc.localhost; img-src 'self' blob: data:; media-src 'self' asset: http://asset.localhost https://asset.localhost blob:; style-src 'self' 'unsafe-inline'; object-src 'none'; base-uri 'none'",
+      "devCsp": "default-src 'self' 'unsafe-inline' ipc: http://ipc.localhost asset: http://asset.localhost ws://localhost:1420; img-src 'self' blob: data:",
       "assetProtocol": {
         "enable": true,
         "scope": [
