@@ -36,3 +36,9 @@ Tests Windows réussis, 16 moteur, 7 Rust et 2 Node. Compilation, audit et produ
 App.tsx, src-tauri/src/export.rs et lib.rs ajoutent une boîte de destination native, un rendu ASS sans filigrane, Media Foundation sur Windows et VideoToolbox sur macOS. La piste audio AAC est facultative. Le résultat temporaire remplace la destination seulement après réussite. La source est protégée.
 
 Tests Windows réussis, 9 tests Rust avec export réel du clip synthétique de 310 s, 16 moteur, 2 Node, compilation et licences. À vérifier manuellement, annulation en cours sur disque lent, compatibilité VideoToolbox et synchronisation sur supports variés.
+
+## M5 — Montage non destructif et formats vidéo
+
+Timeline.tsx, lib/timeline.ts, App.tsx, VideoPlayer.tsx, lib/project.ts et export.rs ajoutent une timeline, deux bornes, conservation ou suppression de la plage, annulation et recadrage centré original, 9:16, 16:9 ou carré. Les segments et les mots sont recalés, les plages sont enregistrées dans le projet. Historique limité aux 20 dernières coupes, réinitialisé par une édition de texte. Maximum 100 plages.
+
+Tests réussis, 16 moteur, 4 Node, 9 Rust, licences et compilation. Avec et sans piste audio, les plages 0–3 et 301–304 ont produit un MP4 carré de six secondes sur Windows. Vérifier sur Mac, sur des vidéos à cadence variable, et écouter la jonction des coupes. Le lecteur natif conserve sa barre source, la timeline affiche les temps montés.

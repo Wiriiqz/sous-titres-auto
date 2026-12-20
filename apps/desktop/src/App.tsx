@@ -1,5 +1,15 @@
+import { Timeline } from "./components/Timeline";
+import {
+  editedAt,
+  sourceAt,
+  frame,
+  conform,
+  montage,
+  type Ratio,
+  type Clip,
+} from "./lib/timeline";
 import { About } from "./components/About";
-import { useCallback, useRef, useState } from "react";
+import { useMemo, useCallback, useRef, useState } from "react";
 import { ImportScreen } from "./components/ImportScreen";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { TranscribePanel } from "./components/TranscribePanel";
@@ -26,13 +36,22 @@ import {
 import { useFileDrop } from "./lib/useFileDrop";
 import "./App.css";
 
-const tabs = ["Transcrire", "Segments", "Style"] as const;
+const tabs = ["Transcrire", "Segments", "Style", "Montage"] as const;
 type Tab = (typeof tabs)[number];
 const emptyInfo = { width: 1920, height: 1080, duration: 0 };
 
 export default function App() {
   const [video, setVideo] = useState<LoadedVideo | null>(null);
-  const [info, metadata] = useState<VideoInfo>(emptyInfo);
+  const [source, metadata] = useState<VideoInfo>(emptyInfo);
+  const [clips, cut] = useState<Clip[]>([]);
+  const [ratio, resize] = useState<Ratio>("Original");
+  const [history, remember] = useState<{ clips: Clip[]; items: Segment[] }[]>(
+    [],
+  );
+  const info = useMemo(
+    () => frame(source, ratio, clips),
+    [source, ratio, clips],
+  );
   const [items, setItems] = useState<Segment[]>([]);
   const [style, setStyle] = useState(DEFAULT_STYLE);
   const [tab, select] = useState<Tab>("Transcrire");
@@ -49,8 +68,45 @@ export default function App() {
     notify("");
   }
   function seek(t: number) {
-    if (videoRef.current) videoRef.current.currentTime = t;
+    if (videoRef.current)
+      videoRef.current.currentTime = clips.length ? sourceAt(clips, t) : t;
     tick(t);
+  }
+  function playback(t: number) {
+    const player = videoRef.current;
+    if (!player || !clips.length) {
+      tick(t);
+      return;
+    }
+    const at = editedAt(clips, t);
+    const target = sourceAt(clips, at);
+    if (Math.abs(target - t) > 0.002 && !player.seeking) {
+      if (at >= info.duration) player.pause();
+      player.currentTime = target;
+    }
+    tick(at);
+  }
+  function apply(a: number, b: number, trim: boolean) {
+    try {
+      const result = montage(
+        clips.length ? clips : [[0, source.duration]],
+        items,
+        a,
+        b,
+        trim,
+      );
+      remember([...history.slice(-19), { clips, items }]);
+      cut(result.clips);
+      change(result.segments);
+      fail("");
+      tick(0);
+      if (videoRef.current) {
+        videoRef.current.pause();
+        videoRef.current.currentTime = result.clips[0][0];
+      }
+    } catch (e) {
+      fail(e instanceof Error ? e.message : "Coupe impossible.");
+    }
   }
   const load = useCallback(
     (path: string, project?: Project) => {
@@ -64,7 +120,11 @@ export default function App() {
         return;
       const next = toLoadedVideo(path);
       if (video?.path !== path) metadata(emptyInfo);
-      else if (videoRef.current) videoRef.current.currentTime = 0;
+      else if (videoRef.current)
+        videoRef.current.currentTime = project?.clips?.[0]?.[0] ?? 0;
+      cut(project?.clips ?? []);
+      resize(project?.ratio ?? "Original");
+      remember([]);
       setVideo(next);
       setItems(project?.segments ?? []);
       setStyle(project?.style ?? DEFAULT_STYLE);
@@ -109,7 +169,10 @@ export default function App() {
       );
     }
   }
-  const sorted = [...items].sort((a, b) => a.start - b.start);
+  const sorted = useMemo(
+    () => [...items].sort((a, b) => a.start - b.start),
+    [items],
+  );
   const valid = sorted.every((c) => c.text.trim() && c.end > c.start);
   async function renderVideo() {
     if (!video || percent !== null) return;
@@ -129,6 +192,9 @@ export default function App() {
         input: video.path,
         ass: toASS(sorted, style, info),
         duration: info.duration,
+        clips,
+        width: info.width,
+        height: info.height,
       };
       if (await invoke<boolean>("export_mp4", { job }))
         notify("Vidéo MP4 enregistrée.");
@@ -150,6 +216,8 @@ export default function App() {
     }
     const project: Project = {
       version: 1,
+      clips,
+      ratio,
       path: video.path,
       segments: sorted,
       style,
@@ -235,8 +303,12 @@ export default function App() {
             style={style}
             time={time}
             info={info}
-            onTime={tick}
-            onLoaded={metadata}
+            onTime={playback}
+            onLoaded={(v) => {
+              metadata(v);
+              if (clips.length && videoRef.current)
+                videoRef.current.currentTime = clips[0][0];
+            }}
             onError={() =>
               fail(
                 "Lecture impossible. Vérifie le chemin de la vidéo ou utilise un MP4 compatible.",
@@ -290,13 +362,50 @@ export default function App() {
               currentTime={time}
               onSeek={seek}
               onResult={(result) => {
-                change(segmentWords(result.words, style));
+                change(conform(segmentWords(result.words, style), clips));
+                remember([]);
                 select("Segments");
               }}
             />
           </div>
           {tab === "Segments" && (
-            <Editor items={items} seek={seek} time={time} change={change} />
+            <Editor
+              items={items}
+              seek={seek}
+              time={time}
+              change={(next) => {
+                remember([]);
+                change(next);
+              }}
+            />
+          )}
+          {tab === "Montage" && info.duration > 0 && (
+            <Timeline
+              key={info.duration}
+              duration={info.duration}
+              items={items}
+              time={time}
+              ratio={ratio}
+              resize={(r) => {
+                resize(r);
+                mark(true);
+              }}
+              seek={seek}
+              apply={apply}
+              undo={
+                !history.length
+                  ? undefined
+                  : () => {
+                      const prev = history[history.length - 1];
+                      remember(history.slice(0, -1));
+                      cut(prev.clips);
+                      change(prev.items);
+                      tick(0);
+                      if (videoRef.current)
+                        videoRef.current.currentTime = prev.clips[0]?.[0] ?? 0;
+                    }
+              }
+            />
           )}
           {tab === "Style" && (
             <StylePanel

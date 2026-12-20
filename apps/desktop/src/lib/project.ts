@@ -1,3 +1,4 @@
+import type { Clip, Ratio } from "./timeline.ts";
 import {
   DEFAULT_STYLE,
   type Segment,
@@ -6,6 +7,8 @@ import {
 
 export interface Project {
   version: 1;
+  clips?: Clip[];
+  ratio?: Ratio;
   path: string;
   segments: Segment[];
   style: SubtitleStyle;
@@ -63,6 +66,18 @@ export function parseProject(raw: string): Project {
   ];
   if (
     p.version !== 1 ||
+    !["Original", "9:16", "16:9", "1:1"].includes(p.ratio ?? "Original") ||
+    (p.clips !== undefined &&
+      (!Array.isArray(p.clips) ||
+        p.clips.length > 100 ||
+        !p.clips.every(
+          (c, i, all) =>
+            Array.isArray(c) &&
+            c.length === 2 &&
+            c.every(Number.isFinite) &&
+            c[0] >= (all[i - 1]?.[1] ?? 0) &&
+            c[1] > c[0],
+        ))) ||
     typeof p.path !== "string" ||
     !Array.isArray(p.segments) ||
     !p.segments.every(
