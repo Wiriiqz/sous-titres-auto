@@ -48,3 +48,5 @@ Tests réussis, 16 moteur, 4 Node, 9 Rust, licences et compilation. Avec et sans
 Le workflow .github/workflows/installers.yml et scripts/build-media.sh préparent des installateurs de test NSIS Windows x64 et DMG Mac Apple Silicon. Sources officielles de FFmpeg 8.1.4 avec SHA-256 épinglé, bibliothèques dynamiques, réseau FFmpeg désactivé et encodeurs natifs. Icône originale dans apps/desktop/app-icon.svg, déclinaisons Tauri et README utilisateur. Les artefacts restent dans Actions.
 
 Contrôles préalables, configuration YAML, archive et icône vérifiées. Vérifier les résultats des deux jobs d’empaquetage avant diffusion. À tester sur machines vierges, installation, lecture et export sans réseau. Aucun certificat public fourni. Avant publication commerciale, valider notices natives, droits H.264, signature de code, notarisation et configuration de signature des mises à jour.
+
+La compilation Windows de FFmpeg 8.1.4 nécessite explicitement D3D11VA avec Media Foundation quand la détection automatique est désactivée. Les tests de licences et de compilation de l’interface sont verts sur les cinq PR.

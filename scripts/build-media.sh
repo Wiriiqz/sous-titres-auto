@@ -21,7 +21,8 @@ if [[ "$(uname)" == Darwin ]]; then
   codec=h264_videotoolbox
   exe=ffmpeg
 else
-  platform=(--enable-mediafoundation --cc=clang --cxx=clang++ --ar=llvm-ar --nm=llvm-nm --ranlib=llvm-ranlib --strip=llvm-strip --windres=llvm-windres)
+  # mfenc.c uses the D3D11 device context even for software input.
+  platform=(--enable-mediafoundation --enable-d3d11va --cc=clang --cxx=clang++ --ar=llvm-ar --nm=llvm-nm --ranlib=llvm-ranlib --strip=llvm-strip --windres=llvm-windres)
   codec=h264_mf
   exe=ffmpeg.exe
 fi
