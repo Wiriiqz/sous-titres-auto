@@ -1,13 +1,9 @@
 import { invoke } from "@tauri-apps/api/core";
 import { listen, type UnlistenFn } from "@tauri-apps/api/event";
 
-/** Même forme que `Word` de @app/subtitle-core (temps en secondes). */
-export interface Word {
-  text: string;
-  start: number;
-  end: number;
-  confidence?: number;
-}
+import type { Word } from "@app/subtitle-core";
+
+export type { Word };
 
 export interface RawSegment {
   start: number;

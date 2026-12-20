@@ -1,4 +1,5 @@
-import { useCallback, useRef, useState } from "react";
+import { useCallback, useMemo, useRef, useState } from "react";
+import { DEFAULT_STYLE, segmentWords } from "@app/subtitle-core";
 import { ImportScreen } from "./components/ImportScreen";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { TranscribePanel } from "./components/TranscribePanel";
@@ -46,8 +47,13 @@ export default function App() {
 
   const hovering = useFileDrop(handleDrop);
 
+  // Découpage en sous-titres lisibles (longueur, lignes, ponctuation, pauses) par @app/subtitle-core.
+  const segments = useMemo(
+    () => (transcription ? segmentWords(transcription.words, DEFAULT_STYLE) : []),
+    [transcription],
+  );
   const currentCaption =
-    transcription?.segments.find((s) => currentTime >= s.start && currentTime < s.end)?.text ?? null;
+    segments.find((s) => currentTime >= s.start && currentTime < s.end)?.text ?? null;
 
   if (!video) {
     return <ImportScreen hovering={hovering} error={error} onPick={handlePick} />;
@@ -95,6 +101,7 @@ export default function App() {
             <TranscribePanel
               videoPath={video.path}
               transcription={transcription}
+              segments={segments}
               currentTime={currentTime}
               onResult={setTranscription}
               onSeek={(t) => {

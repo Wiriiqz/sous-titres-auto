@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import type { Segment } from "@app/subtitle-core";
 import {
   LANGUAGES,
   STAGE_LABELS,
@@ -17,6 +18,7 @@ import { formatDuration } from "../lib/video";
 interface Props {
   videoPath: string;
   transcription: Transcription | null;
+  segments: Segment[];
   currentTime: number;
   onResult: (t: Transcription) => void;
   onSeek: (time: number) => void;
@@ -24,7 +26,7 @@ interface Props {
 
 const DEFAULT_MODEL = "base";
 
-export function TranscribePanel({ videoPath, transcription, currentTime, onResult, onSeek }: Props) {
+export function TranscribePanel({ videoPath, transcription, segments, currentTime, onResult, onSeek }: Props) {
   const [models, setModels] = useState<ModelStatus[]>([]);
   const [model, setModel] = useState(DEFAULT_MODEL);
   const [language, setLanguage] = useState("auto");
@@ -125,12 +127,12 @@ export function TranscribePanel({ videoPath, transcription, currentTime, onResul
 
       {error && <p className="banner banner--error">{error}</p>}
 
-      {transcription && (
+      {segments.length > 0 && (
         <ol className="segments">
-          {transcription.segments.map((s, i) => {
+          {segments.map((s) => {
             const active = currentTime >= s.start && currentTime < s.end;
             return (
-              <li key={i} className={active ? "segment segment--active" : "segment"} onClick={() => onSeek(s.start)}>
+              <li key={s.id} className={active ? "segment segment--active" : "segment"} onClick={() => onSeek(s.start)}>
                 <span className="segment__time">{formatDuration(s.start)}</span>
                 <span>{s.text}</span>
               </li>
