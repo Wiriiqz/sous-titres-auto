@@ -50,3 +50,5 @@ Le workflow .github/workflows/installers.yml et scripts/build-media.sh préparen
 Contrôles préalables, configuration YAML, archive et icône vérifiées. Vérifier les résultats des deux jobs d’empaquetage avant diffusion. À tester sur machines vierges, installation, lecture et export sans réseau. Aucun certificat public fourni. Avant publication commerciale, valider notices natives, droits H.264, signature de code, notarisation et configuration de signature des mises à jour.
 
 La compilation Windows de FFmpeg 8.1.4 nécessite explicitement D3D11VA avec Media Foundation quand la détection automatique est désactivée. Les tests de licences et de compilation de l’interface sont verts sur les cinq PR.
+
+La cible de compilation Mac est passée de 10.13 à 11.0 pour les API C++ de Whisper sur Apple Silicon. Les tests de compatibilité sur les anciennes versions de macOS restent nécessaires, les bibliothèques Homebrew peuvent exiger une version plus récente.

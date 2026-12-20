@@ -78,7 +78,17 @@ else
   # Reproduce the final .app layout for the smoke test.
   mkdir -p ../Resources
   ln -s "$stage" ../Resources/runtime
-  brew info --json=v2 --installed > "$stage/brew.json"
+  # Collect notices only for the libraries actually shipped in the app.
+  for formula in libass freetype fribidi glib graphite2 harfbuzz gettext pcre2 libpng libunibreak brotli; do
+    cellar="$(brew --prefix "$formula")"
+    if [[ -d "$cellar" ]]; then
+      brew list --versions "$formula" >> "$stage/packages.txt"
+      mkdir -p "$stage/licenses/$formula"
+      for license in "$cellar"/COPYING* "$cellar"/LICENSE* "$cellar"/NOTICE*; do
+        if [[ -f "$license" ]]; then cp "$license" "$stage/licenses/$formula/"; fi
+      done
+    fi
+  done
 fi
 "./$exe" -version > "$stage/ffmpeg-version.txt"
 grep -q -- '--enable-shared' "$stage/ffmpeg-version.txt"

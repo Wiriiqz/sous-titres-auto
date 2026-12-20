@@ -25,6 +25,7 @@ jobs:
     timeout-minutes: 90
     env:
       CARGO_BUILD_JOBS: 3
+      MACOSX_DEPLOYMENT_TARGET: "11.0"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
