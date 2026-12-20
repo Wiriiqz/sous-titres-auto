@@ -34,6 +34,19 @@ export function VideoPlayer({
   const box = useRef<HTMLDivElement>(null);
   const [scale, resize] = useState(1);
   const [playing, play] = useState(false);
+  const latest = useRef(onTime);
+  latest.current = onTime;
+  useEffect(() => {
+    if (!playing) return;
+    let id = 0;
+    const frame = () => {
+      if (video.current && !video.current.seeking)
+        latest.current(video.current.currentTime);
+      id = requestAnimationFrame(frame);
+    };
+    id = requestAnimationFrame(frame);
+    return () => cancelAnimationFrame(id);
+  }, [playing, video]);
   const [png, image] = useState("");
   const [fallback, warn] = useState(false);
   const { width, height } = info;

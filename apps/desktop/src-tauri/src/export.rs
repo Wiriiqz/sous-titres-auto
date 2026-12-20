@@ -31,6 +31,48 @@ pub struct Job {
     input: String,
     ass: String,
     duration: f64,
+    clips: Vec<[f64; 2]>,
+    width: u32,
+    height: u32,
+}
+
+fn filters(job: &Job) -> AppResult<(String, String)> {
+    if job.clips.len() > 100
+        || !(2..=16384).contains(&job.width)
+        || !(2..=16384).contains(&job.height)
+    {
+        return Err(AppError::msg("Format de montage invalide."));
+    }
+    let mut last = 0.;
+    let mut keep = Vec::new();
+    let mut shifts = String::new();
+    // Les deux flux gardent la même origine. Soustraire les vides conserve
+    // les intervalles réels, même avec une cadence vidéo variable.
+    for &[a, b] in &job.clips {
+        if !a.is_finite() || !b.is_finite() || a < last || b <= a || b > 1e8 {
+            return Err(AppError::msg("Plages de montage invalides."));
+        }
+        keep.push(format!("gte(t,{a:.6})*lt(t,{b:.6})"));
+        shifts.push_str(&format!("-gte(T,{a:.6})*{:.6}/TB", a - last));
+        last = b;
+    }
+    let splice = |prefix: &str| {
+        if keep.is_empty() {
+            String::new()
+        } else {
+            format!(
+                "{prefix}select='{}',{prefix}setpts='PTS{shifts}',",
+                keep.join("+")
+            )
+        }
+    };
+    let (w, h) = (job.width, job.height);
+    let video = format!(
+        "{}pad=ceil(iw/2)*2:ceil(ih/2)*2,crop={w}:{h},setsar=1,ass=captions.ass",
+        splice("")
+    );
+    let audio = format!("{}aresample=async=1:first_pts=0", splice("a"));
+    Ok((video, audio))
 }
 
 fn percent(line: &str, duration: f64) -> Option<u8> {
@@ -57,6 +99,7 @@ fn encode(
             "Choisis un nom différent de la vidéo originale.",
         ));
     }
+    let (vf, af) = filters(&job)?;
     let dir = tempfile::tempdir()?;
     std::fs::write(dir.path().join("captions.ass"), job.ass)?;
     let tmp = tempfile::Builder::new()
@@ -92,7 +135,9 @@ fn encode(
             "-map",
             "0:a:0?",
             "-vf",
-            "pad=ceil(iw/2)*2:ceil(ih/2)*2,ass=captions.ass",
+            &vf,
+            "-af",
+            &af,
             "-pix_fmt",
             "yuv420p",
             "-c:v",
@@ -214,7 +259,10 @@ mod tests {
         let job = || Job {
             input: input.clone(),
             ass: std::fs::read_to_string(std::env::var("EXPORT_TEST_ASS").unwrap()).unwrap(),
-            duration: 310.,
+            duration: 6.,
+            width: 224,
+            height: 224,
+            clips: vec![[0., 3.], [301., 304.]],
         };
         let stop = AtomicBool::new(true);
         assert!(matches!(
@@ -225,5 +273,17 @@ mod tests {
         stop.store(false, Ordering::Relaxed);
         encode(job(), &target, &stop, |_| {}).unwrap();
         assert!(target.metadata().unwrap().len() > 1024);
+        let probe = ffmpeg::command()
+            .unwrap()
+            .arg("-i")
+            .arg(&target)
+            .output()
+            .unwrap();
+        let log = String::from_utf8_lossy(&probe.stderr);
+        assert!(
+            log.contains("224x224")
+                && (log.contains("Duration: 00:00:06.") || log.contains("Duration: 00:00:05.9")),
+            "{log}"
+        );
     }
 }
