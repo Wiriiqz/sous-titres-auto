@@ -52,3 +52,5 @@ Contrôles préalables, configuration YAML, archive et icône vérifiées. Véri
 La compilation Windows de FFmpeg 8.1.4 nécessite explicitement D3D11VA avec Media Foundation quand la détection automatique est désactivée. Les tests de licences et de compilation de l’interface sont verts sur les cinq PR.
 
 La cible de compilation Mac est passée de 10.13 à 11.0 pour les API C++ de Whisper sur Apple Silicon. Les tests de compatibilité sur les anciennes versions de macOS restent nécessaires, les bibliothèques Homebrew peuvent exiger une version plus récente.
+
+Sur Mac, les neuf tests Rust passent. Le module Metal de Whisper emploie la fonction de disponibilité d’API de Clang. build.rs localise son archive via xcrun et la lie explicitement sur macOS pour la compilation finale.
