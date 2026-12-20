@@ -129,6 +129,7 @@ fn transcribe_audio(
     on_progress: impl FnMut(i32) + 'static,
     cancel: Arc<AtomicBool>,
 ) -> AppResult<(String, Vec<Word>, Vec<RawSegment>)> {
+    crate::diagnostic::record("Transcription | initialisation du moteur Whisper");
     let mut state = ctx.create_state()?;
 
     let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
@@ -156,12 +157,14 @@ fn transcribe_audio(
         params.set_abort_callback(Some(aborted));
     }
 
+    crate::diagnostic::record("Transcription | exécution de whisper.cpp");
     let result = state.full(params, audio);
     if cancel.load(Ordering::Relaxed) {
         return Err(AppError::Cancelled);
     }
     result?;
 
+    crate::diagnostic::record("Transcription | regroupement des mots");
     let eot = ctx.token_eot();
     let mut tokens = Vec::new();
     let mut segments = Vec::new();
@@ -219,6 +222,7 @@ fn run(
         let _ = app.emit("transcribe-progress", Progress { stage, percent });
     };
 
+    crate::diagnostic::record("Transcription | vérification du modèle local");
     let model = models::model_path(app, model_id)?;
     if !model.is_file() {
         return Err(AppError::msg("Le modèle n'est pas encore téléchargé."));
@@ -232,6 +236,7 @@ fn run(
     let mut detected = String::new();
     let duration = ffmpeg::stream_audio(video_path, &cancel, |audio| {
         if context.is_none() {
+            crate::diagnostic::record("Transcription | chargement du modèle Whisper");
             emit("model", 0);
             context = Some(WhisperContext::new_with_params(
                 model
@@ -243,6 +248,9 @@ fn run(
         let ctx = context
             .as_ref()
             .ok_or_else(|| AppError::msg("Modèle indisponible."))?;
+        crate::diagnostic::record(&format!(
+            "Transcription | inférence Whisper à {offset:.2} s"
+        ));
         let progress_app = app.clone();
         let (lang, mut part, mut raw) = transcribe_audio(
             ctx,
@@ -263,6 +271,7 @@ fn run(
             detected = lang;
         }
         let length = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
+        crate::diagnostic::record("Transcription | alignement des horodatages du bloc");
         align_block(&mut part, &mut raw, offset, length);
         words.extend(part);
         segments.extend(raw);
@@ -270,6 +279,7 @@ fn run(
         Ok(())
     })?;
     let language = detected;
+    crate::diagnostic::record("Transcription | terminée");
     emit("transcribe", 100);
 
     Ok(Transcription {
@@ -289,6 +299,12 @@ pub async fn transcribe(
     model: String,
     language: Option<String>,
 ) -> AppResult<Transcription> {
+    if !crate::diagnostic::can_transcribe() {
+        return Err(AppError::msg(
+            "Ce processeur Windows ne prend pas en charge AVX2. La transcription locale est désactivée.",
+        ));
+    }
+    crate::diagnostic::media("Transcription | début", &video_path);
     state.cancel.store(false, Ordering::Relaxed);
     let cancel = state.cancel.clone();
     tauri::async_runtime::spawn_blocking(move || {
@@ -302,6 +318,7 @@ pub async fn transcribe(
 
 #[tauri::command]
 pub fn cancel_transcription(state: State<'_, TranscribeState>) {
+    crate::diagnostic::record("Transcription | annulation demandée");
     state.cancel.store(true, Ordering::Relaxed);
 }
 

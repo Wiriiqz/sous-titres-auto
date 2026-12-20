@@ -1,0 +1,27 @@
+.diagnostic-alert,
+.diagnostic-fallback {
+  max-width: min(90vw, 550px);
+  margin: auto;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 24px;
+  border-radius: 16px;
+  line-height: 1.5;
+}
+.diagnostic-alert::backdrop {
+  background: #070911bf;
+}
+.diagnostic-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+.diagnostic textarea {
+  width: 100%;
+  height: 140px;
+  user-select: text;
+}
+.diagnostic [role="status"]:empty {
+  display: none;
+}

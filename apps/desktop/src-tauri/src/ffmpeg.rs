@@ -78,6 +78,16 @@ fn process(path: &std::path::Path) -> Command {
     cmd
 }
 
+pub fn version(path: &std::path::Path) -> AppResult<String> {
+    let output = process(path).arg("-version").output()?;
+    if !output.status.success() {
+        return Err(AppError::msg(
+            "Impossible de vérifier la version de FFmpeg.",
+        ));
+    }
+    Ok(String::from_utf8_lossy(&output.stdout).into_owned())
+}
+
 pub fn command() -> AppResult<Command> {
     let path = locate()?;
     #[cfg(any(debug_assertions, test))]
@@ -87,10 +97,7 @@ pub fn command() -> AppResult<Command> {
     );
     #[cfg(all(not(debug_assertions), not(test)))]
     {
-        let version = process(&path).arg("-version").output()?;
-        if !version.status.success()
-            || !distribution_allowed(&String::from_utf8_lossy(&version.stdout))
-        {
+        if !distribution_allowed(&version(&path)?) {
             return Err(AppError::msg(
                 "FFmpeg incompatible. Réinstalle la version LGPL à bibliothèques partagées fournie avec l’application.",
             ));
@@ -164,6 +171,7 @@ pub fn stream_audio(
     {
         return Err(AppError::msg("Sélectionne un fichier vidéo local."));
     }
+    crate::diagnostic::record("Transcription | lancement du décodeur audio FFmpeg");
     let mut child = command()?
         .args([
             "-nostdin",
@@ -215,6 +223,7 @@ pub fn stream_audio(
         .and_then(|t| t.join().ok())
         .unwrap_or_default();
     if !status.success() {
+        crate::diagnostic::record(&format!("Erreur de décodage FFmpeg | {status}"));
         return Err(decode_error(&stderr));
     }
     if total == 0 {

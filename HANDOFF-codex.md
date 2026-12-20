@@ -54,3 +54,18 @@ La compilation Windows de FFmpeg 8.1.4 nécessite explicitement D3D11VA avec Med
 La cible de compilation Mac est passée de 10.13 à 11.0 pour les API C++ de Whisper sur Apple Silicon. Les tests de compatibilité sur les anciennes versions de macOS restent nécessaires, les bibliothèques Homebrew peuvent exiger une version plus récente.
 
 Sur Mac, les neuf tests Rust passent. Le module Metal de Whisper emploie la fonction de disponibilité d’API de Clang. build.rs localise son archive via xcrun et la lie explicitement sur macOS pour la compilation finale.
+
+## Diagnostic local des arrêts inattendus — codex/diagnostic
+
+Au démarrage, Tauri ouvre app_log_dir et écrit dans application.log. Quatre archives numérotées complètent le fichier courant, chacun limité à 1 000 000 octets. Les lignes datées en secondes Unix identifient la version, le système, le processeur, FFmpeg et les étapes de transcription et d’export. Le journal conserve le nom des vidéos sans leur dossier. Les chemins personnalisés de FFmpeg sont masqués. Les erreurs sont classées sans recopier de texte reconnu ni de sortie brute. Aucun envoi automatique.
+
+Une panique Rust écrit le message statique sûr, son emplacement et une trace filtrée. Les messages dynamiques sont masqués par précaution. Un arrêt natif brutal peut empêcher toute trace. Un fichier .session-<pid>.pending verrouillé jusqu’à la fermeture normale permet alors de signaler l’interruption au démarrage suivant, même si le processus a été tué. Une coupure de courant peut produire la même alerte. Les instances encore ouvertes sont ignorées.
+
+Sous Windows x64, le bouton Générer et la commande Rust vérifient AVX2 avant transcription. La compilation de Whisper relève de la PR n° 7. Le workflow des installateurs reste inchangé. Les verrous standard nécessitent Rust 1.89 ou supérieur.
+
+Tests locaux réussis sous Windows avec 17 tests Rust dont rotation, lecture des 50 dernières lignes, confidentialité, sessions concurrentes, panique et sortie brutale en sous-processus. Le test séparé avec ggml-base a détecté le français à 0 et 300 secondes. Compilation de l’interface, 16 tests du moteur, 4 tests Node et audit des licences réussis.
+
+À vérifier sur machine réelle avec l’application installée
+- Sur Windows x64 sans AVX2, vérifier le message et le bouton désactivé.
+- Interrompre le processus pendant une transcription de test puis relancer. Ouvrir le dossier des journaux depuis l’alerte, quitter normalement et vérifier que l’alerte ne revient plus.
+- Dans « À propos », copier le diagnostic sous Windows et macOS. Vérifier la configuration et les 50 dernières lignes, sans dossier vidéo ni texte de sous-titres. Le nom de fichier peut être sensible, relire avant partage.

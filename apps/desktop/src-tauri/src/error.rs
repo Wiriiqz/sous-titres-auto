@@ -25,7 +25,22 @@ impl AppError {
 
 impl Serialize for AppError {
     fn serialize<S: Serializer>(&self, serializer: S) -> Result<S::Ok, S::Error> {
-        serializer.serialize_str(&self.to_string())
+        // Point de sortie commun à toutes les commandes Tauri. Les erreurs
+        // brutes peuvent contenir une URL, un chemin privé ou du texte.
+        let message = self.to_string();
+        let detail = match self {
+            Self::Io(e) => format!(" ({:?})", e.kind()),
+            Self::Http(e) => e
+                .status()
+                .map(|status| format!(" (HTTP {})", status.as_u16()))
+                .unwrap_or_default(),
+            Self::Whisper(whisper_rs::WhisperError::GenericError(code)) => {
+                format!(" (code {code})")
+            }
+            _ => String::new(),
+        };
+        crate::diagnostic::record(&format!("Erreur | {message}{detail}"));
+        serializer.serialize_str(&message)
     }
 }
 

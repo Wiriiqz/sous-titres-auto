@@ -19,6 +19,7 @@ pub struct ExportState(Mutex<Option<Arc<AtomicBool>>>);
 
 #[tauri::command]
 pub fn cancel_export(state: tauri::State<'_, ExportState>) {
+    crate::diagnostic::record("Export MP4 | annulation demandée");
     if let Ok(guard) = state.0.lock() {
         if let Some(flag) = guard.as_ref() {
             flag.store(true, Ordering::Relaxed)
@@ -99,6 +100,7 @@ fn encode(
             "Choisis un nom différent de la vidéo originale.",
         ));
     }
+    crate::diagnostic::record("Export MP4 | préparation du montage et des sous-titres");
     let (vf, af) = filters(&job)?;
     let dir = tempfile::tempdir()?;
     std::fs::write(dir.path().join("captions.ass"), job.ass)?;
@@ -157,6 +159,7 @@ fn encode(
     if cancel.load(Ordering::Relaxed) {
         return Err(AppError::Cancelled);
     }
+    crate::diagnostic::record(&format!("Export MP4 | encodage avec {encoder}"));
     let mut child = cmd.spawn()?;
     let Some(pipe) = child.stdout.take() else {
         let _ = child.kill();
@@ -164,8 +167,13 @@ fn encode(
         return Err(AppError::msg("Progression indisponible."));
     };
     let reader = std::thread::Builder::new().spawn(move || {
+        let mut milestone = 25;
         for line in BufReader::new(pipe).lines().map_while(Result::ok) {
             if let Some(p) = percent(&line, job.duration) {
+                if p >= milestone {
+                    crate::diagnostic::record(&format!("Export MP4 | {p} %"));
+                    milestone += 25;
+                }
                 progress(p)
             }
         }
@@ -195,6 +203,7 @@ fn encode(
         .join()
         .map_err(|_| AppError::msg("Suivi d’export interrompu."))?;
     if !status.success() || tmp.metadata()?.len() == 0 {
+        crate::diagnostic::record(&format!("Erreur d’encodage FFmpeg | {status}"));
         return Err(AppError::msg(format!(
             "Échec de l’export MP4. Vérifie l’espace libre, le filtre ASS et l’encodeur système {encoder}."
         )));
@@ -202,7 +211,9 @@ fn encode(
     if cancel.load(Ordering::Relaxed) {
         return Err(AppError::Cancelled);
     }
+    crate::diagnostic::record("Export MP4 | enregistrement du fichier");
     tmp.persist(output).map_err(|e| e.error)?;
+    crate::diagnostic::record("Export MP4 | terminé");
     report(100);
     Ok(())
 }
@@ -225,7 +236,9 @@ pub async fn export_mp4(
         *active = Some(flag.clone());
     }
     let result = tauri::async_runtime::spawn_blocking(move || {
+        crate::diagnostic::media("Export MP4 | sélection de la destination", &job.input);
         let Some(output) = project::destination(&app, "mp4")? else {
+            crate::diagnostic::record("Export MP4 | destination annulée");
             return Ok(false);
         };
         encode(job, &output, &flag, move |p| {
