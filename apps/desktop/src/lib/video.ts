@@ -18,6 +18,9 @@ export function isVideoPath(path: string): boolean {
 }
 
 export function toLoadedVideo(path: string): LoadedVideo {
+  if (/^[\\/]{2}/.test(path) || !/^(?:[a-z]:[\\/]|\/)/i.test(path)) {
+    throw new Error("Sélectionne un fichier local.");
+  }
   const name = path.split(/[\\/]/).pop() ?? path;
   return { path, name, src: convertFileSrc(path) };
 }

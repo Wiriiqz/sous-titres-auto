@@ -1,0 +1,4097 @@
+[
+  {
+    "kind": "cargo",
+    "name": "adler2",
+    "version": "2.0.1",
+    "license": "0BSD OR MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/adler2/2.0.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "aho-corasick",
+    "version": "1.1.5",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/api/v1/crates/aho-corasick/1.1.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "alloc-no-stdlib",
+    "version": "3.0.0",
+    "license": "BSD-3-Clause",
+    "source": "https://crates.io/api/v1/crates/alloc-no-stdlib/3.0.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "alloc-stdlib",
+    "version": "0.3.0",
+    "license": "BSD-3-Clause",
+    "source": "https://crates.io/api/v1/crates/alloc-stdlib/0.3.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "android_system_properties",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/android_system_properties/0.1.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "anyhow",
+    "version": "1.0.105",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/anyhow/1.0.105/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "async-channel",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/async-channel/2.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "atk",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/atk/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "atk-sys",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/atk-sys/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "atomic-waker",
+    "version": "1.1.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/atomic-waker/1.1.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "autocfg",
+    "version": "1.5.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/autocfg/1.5.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "base64",
+    "version": "0.21.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/base64/0.21.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "base64",
+    "version": "0.22.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/base64/0.22.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "base64",
+    "version": "0.23.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/base64/0.23.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "bindgen",
+    "version": "0.72.1",
+    "license": "BSD-3-Clause",
+    "source": "https://crates.io/api/v1/crates/bindgen/0.72.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "bit-set",
+    "version": "0.11.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/bit-set/0.11.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "bit-vec",
+    "version": "0.10.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/bit-vec/0.10.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "bitflags",
+    "version": "2.13.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/bitflags/2.13.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "block-buffer",
+    "version": "0.12.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/block-buffer/0.12.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "block2",
+    "version": "0.6.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/block2/0.6.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "brotli",
+    "version": "9.1.6",
+    "license": "BSD-3-Clause AND MIT",
+    "source": "https://crates.io/api/v1/crates/brotli/9.1.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "brotli-decompressor",
+    "version": "6.4.2",
+    "license": "BSD-3-Clause/MIT",
+    "source": "https://crates.io/api/v1/crates/brotli-decompressor/6.4.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "bumpalo",
+    "version": "3.20.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/bumpalo/3.20.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "byteorder",
+    "version": "1.5.1",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/api/v1/crates/byteorder/1.5.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "bytes",
+    "version": "1.12.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/bytes/1.12.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cairo-rs",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/cairo-rs/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cairo-sys-rs",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/cairo-sys-rs/0.22.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "camino",
+    "version": "1.2.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/camino/1.2.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cargo-platform",
+    "version": "0.3.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cargo-platform/0.3.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cargo_metadata",
+    "version": "0.23.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/cargo_metadata/0.23.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cargo_toml",
+    "version": "1.0.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/cargo_toml/1.0.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cc",
+    "version": "1.15.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cc/1.15.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cesu8",
+    "version": "1.1.0",
+    "license": "Apache-2.0/MIT",
+    "source": "https://crates.io/api/v1/crates/cesu8/1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cexpr",
+    "version": "0.6.0",
+    "license": "Apache-2.0/MIT",
+    "source": "https://crates.io/api/v1/crates/cexpr/0.6.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cfb",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/cfb/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cfg-expr",
+    "version": "0.20.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cfg-expr/0.20.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cfg-if",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cfg-if/1.0.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cfg_aliases",
+    "version": "0.2.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/cfg_aliases/0.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "chacha20",
+    "version": "0.10.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/chacha20/0.10.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "clang-sys",
+    "version": "1.9.1",
+    "license": "Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/clang-sys/1.9.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cmake",
+    "version": "0.1.58",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cmake/0.1.58/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "combine",
+    "version": "4.6.10",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/combine/4.6.10/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "concurrent-queue",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/concurrent-queue/2.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "const-oid",
+    "version": "0.10.3",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/const-oid/0.10.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "constant_time_eq",
+    "version": "0.6.2",
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/constant_time_eq/0.6.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cookie",
+    "version": "0.18.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cookie/0.18.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "core-foundation",
+    "version": "0.10.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/core-foundation/0.10.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "core-foundation-sys",
+    "version": "0.8.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/core-foundation-sys/0.8.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "core-graphics",
+    "version": "0.25.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/core-graphics/0.25.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "core-graphics-types",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/core-graphics-types/0.2.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cpufeatures",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/cpufeatures/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "crc32fast",
+    "version": "1.5.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/crc32fast/1.5.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "crossbeam-channel",
+    "version": "0.5.17",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/crossbeam-channel/0.5.17/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "crossbeam-utils",
+    "version": "0.8.23",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/crossbeam-utils/0.8.23/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "crypto-common",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/crypto-common/0.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cssparser",
+    "version": "0.38.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/api/v1/crates/cssparser/0.38.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "cssparser-macros",
+    "version": "0.7.1",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/api/v1/crates/cssparser-macros/0.7.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ctor",
+    "version": "1.0.15",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/ctor/1.0.15/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "darling",
+    "version": "0.24.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/darling/0.24.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "darling_core",
+    "version": "0.24.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/darling_core/0.24.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "darling_macro",
+    "version": "0.24.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/darling_macro/0.24.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dbus",
+    "version": "0.9.12",
+    "license": "Apache-2.0/MIT",
+    "source": "https://crates.io/api/v1/crates/dbus/0.9.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "deranged",
+    "version": "0.5.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/deranged/0.5.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "derive_more",
+    "version": "2.1.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/derive_more/2.1.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "derive_more-impl",
+    "version": "2.1.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/derive_more-impl/2.1.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "digest",
+    "version": "0.11.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/digest/0.11.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dirs",
+    "version": "7.0.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/dirs/7.0.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dirs-sys",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/dirs-sys/0.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dispatch2",
+    "version": "0.3.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/dispatch2/0.3.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "displaydoc",
+    "version": "0.2.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/displaydoc/0.2.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dlopen2",
+    "version": "0.8.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/dlopen2/0.8.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dlopen2_derive",
+    "version": "0.4.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/dlopen2_derive/0.4.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dom_query",
+    "version": "0.30.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/dom_query/0.30.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dpi",
+    "version": "0.1.2",
+    "license": "Apache-2.0 AND MIT",
+    "source": "https://crates.io/api/v1/crates/dpi/0.1.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dtoa",
+    "version": "1.0.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/dtoa/1.0.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dtoa-short",
+    "version": "0.3.5",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/api/v1/crates/dtoa-short/0.3.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dunce",
+    "version": "1.0.5",
+    "license": "CC0-1.0 OR MIT-0 OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/dunce/1.0.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "dyn-clone",
+    "version": "1.0.20",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/dyn-clone/1.0.20/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "either",
+    "version": "1.19.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/either/1.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "embed-resource",
+    "version": "3.0.12",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/embed-resource/3.0.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "embed_plist",
+    "version": "1.2.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/embed_plist/1.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "equivalent",
+    "version": "1.0.3",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/equivalent/1.0.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "erased-serde",
+    "version": "0.4.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/erased-serde/0.4.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "errno",
+    "version": "0.3.15",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/errno/0.3.15/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "event-listener",
+    "version": "5.4.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/event-listener/5.4.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "event-listener-strategy",
+    "version": "0.5.4",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/event-listener-strategy/0.5.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "fastrand",
+    "version": "2.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/fastrand/2.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "fdeflate",
+    "version": "0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/fdeflate/0.3.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "field-offset",
+    "version": "0.3.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/field-offset/0.3.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "filetime",
+    "version": "0.2.30",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/filetime/0.2.30/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "find-msvc-tools",
+    "version": "0.1.18",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/find-msvc-tools/0.1.18/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "flate2",
+    "version": "1.1.11",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/flate2/1.1.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "fnv",
+    "version": "1.0.7",
+    "license": "Apache-2.0 / MIT",
+    "source": "https://crates.io/api/v1/crates/fnv/1.0.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "foldhash",
+    "version": "0.2.0",
+    "license": "Zlib",
+    "source": "https://crates.io/api/v1/crates/foldhash/0.2.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "foreign-types",
+    "version": "0.5.0",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/foreign-types/0.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "foreign-types-macros",
+    "version": "0.2.4",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/foreign-types-macros/0.2.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "foreign-types-shared",
+    "version": "0.3.1",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/foreign-types-shared/0.3.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "form_urlencoded",
+    "version": "1.2.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/form_urlencoded/1.2.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "fs_extra",
+    "version": "1.3.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/fs_extra/1.3.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-channel",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-channel/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-core",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-core/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-executor",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-executor/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-io",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-io/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-macro",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-macro/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-sink",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-sink/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-task",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-task/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "futures-util",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/futures-util/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdk",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdk/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdk-pixbuf",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdk-pixbuf/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdk-pixbuf-sys",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdk-pixbuf-sys/0.22.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdk-sys",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdk-sys/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdkwayland-sys",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdkwayland-sys/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdkx11",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdkx11/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gdkx11-sys",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gdkx11-sys/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "getrandom",
+    "version": "0.2.17",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/getrandom/0.2.17/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "getrandom",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/getrandom/0.3.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "getrandom",
+    "version": "0.4.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/getrandom/0.4.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gio",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gio/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gio-sys",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gio-sys/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "glib",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/glib/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "glib-macros",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/glib-macros/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "glib-sys",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/glib-sys/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "glob",
+    "version": "0.3.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/glob/0.3.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gobject-sys",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gobject-sys/0.22.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gtk",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gtk/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gtk-sys",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gtk-sys/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "gtk3-macros",
+    "version": "0.19.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/gtk3-macros/0.19.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "hashbrown",
+    "version": "0.12.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/hashbrown/0.12.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "hashbrown",
+    "version": "0.17.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/hashbrown/0.17.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "heck",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/heck/0.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "html5ever",
+    "version": "0.40.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/html5ever/0.40.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "http",
+    "version": "1.6.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/http/1.6.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "http-body",
+    "version": "1.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/http-body/1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "http-body-util",
+    "version": "0.1.5",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/http-body-util/0.1.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "http-range",
+    "version": "0.1.7",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/http-range/0.1.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "httparse",
+    "version": "1.10.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/httparse/1.10.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "hybrid-array",
+    "version": "0.4.16",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/hybrid-array/0.4.16/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "hyper",
+    "version": "1.13.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/hyper/1.13.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "hyper-rustls",
+    "version": "0.27.11",
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "source": "https://crates.io/api/v1/crates/hyper-rustls/0.27.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "hyper-util",
+    "version": "0.1.22",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/hyper-util/0.1.22/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ico",
+    "version": "0.6.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/ico/0.6.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_collections",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_collections/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_locale_core",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_locale_core/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_normalizer",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_normalizer/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_normalizer_data",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_normalizer_data/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_properties",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_properties/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_properties_data",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_properties_data/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "icu_provider",
+    "version": "2.4.0",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/icu_provider/2.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ident_case",
+    "version": "1.0.1",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/ident_case/1.0.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "idna",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/idna/1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "idna_adapter",
+    "version": "1.2.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/idna_adapter/1.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "indexmap",
+    "version": "1.9.3",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/indexmap/1.9.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "indexmap",
+    "version": "2.15.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/indexmap/2.15.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "infer",
+    "version": "0.22.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/infer/0.22.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ipnet",
+    "version": "2.12.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/ipnet/2.12.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "itertools",
+    "version": "0.13.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/itertools/0.13.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "itoa",
+    "version": "1.0.19",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/itoa/1.0.19/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "javascriptcore-rs",
+    "version": "2.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/javascriptcore-rs/2.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "javascriptcore-rs-sys",
+    "version": "2.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/javascriptcore-rs-sys/2.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jni",
+    "version": "0.21.1",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jni/0.21.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jni",
+    "version": "0.22.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jni/0.22.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jni-macros",
+    "version": "0.22.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jni-macros/0.22.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jni-sys",
+    "version": "0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jni-sys/0.3.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jni-sys",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jni-sys/0.4.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jni-sys-macros",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jni-sys-macros/0.4.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "js-sys",
+    "version": "0.3.107",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/js-sys/0.3.107/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "json-patch",
+    "version": "5.0.0",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/json-patch/5.0.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "jsonptr",
+    "version": "0.8.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/jsonptr/0.8.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "keyboard-types",
+    "version": "0.8.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/keyboard-types/0.8.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libappindicator",
+    "version": "0.10.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/libappindicator/0.10.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libappindicator-sys",
+    "version": "0.10.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/libappindicator-sys/0.10.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libc",
+    "version": "0.2.192",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/libc/0.2.192/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libdbus-sys",
+    "version": "0.2.7",
+    "license": "Apache-2.0/MIT",
+    "source": "https://crates.io/api/v1/crates/libdbus-sys/0.2.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libloading",
+    "version": "0.8.9",
+    "license": "ISC",
+    "source": "https://crates.io/api/v1/crates/libloading/0.8.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libloading",
+    "version": "0.9.1",
+    "license": "ISC",
+    "source": "https://crates.io/api/v1/crates/libloading/0.9.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "libredox",
+    "version": "0.1.25",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/libredox/0.1.25/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "link-section",
+    "version": "0.19.5",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/link-section/0.19.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "linux-raw-sys",
+    "version": "0.12.1",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/linux-raw-sys/0.12.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "litemap",
+    "version": "0.8.3",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/litemap/0.8.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "lock_api",
+    "version": "0.4.14",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/lock_api/0.4.14/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "log",
+    "version": "0.4.35",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/log/0.4.35/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "lru-slab",
+    "version": "0.1.3",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "source": "https://crates.io/api/v1/crates/lru-slab/0.1.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "markup5ever",
+    "version": "0.40.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/markup5ever/0.40.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "memchr",
+    "version": "2.8.4",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/api/v1/crates/memchr/2.8.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "memoffset",
+    "version": "0.9.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/memoffset/0.9.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "mime",
+    "version": "0.3.18",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/mime/0.3.18/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "minimal-lexical",
+    "version": "0.2.1",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/minimal-lexical/0.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "minisign-verify",
+    "version": "0.3.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/minisign-verify/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "miniz_oxide",
+    "version": "0.8.9",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/miniz_oxide/0.8.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "miniz_oxide",
+    "version": "0.9.1",
+    "license": "MIT OR Zlib OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/miniz_oxide/0.9.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "mio",
+    "version": "1.2.6",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/mio/1.2.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "muda",
+    "version": "0.22.3",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/muda/0.22.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ndk",
+    "version": "0.9.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/ndk/0.9.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ndk-context",
+    "version": "0.1.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/ndk-context/0.1.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ndk-sys",
+    "version": "0.6.0+11769913",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/ndk-sys/0.6.0+11769913/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "new_debug_unreachable",
+    "version": "1.0.6",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/new_debug_unreachable/1.0.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "nix",
+    "version": "0.32.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/nix/0.32.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "nom",
+    "version": "7.1.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/nom/7.1.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "num-conv",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/num-conv/0.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "num_enum",
+    "version": "0.7.6",
+    "license": "BSD-3-Clause OR MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/num_enum/0.7.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "num_enum_derive",
+    "version": "0.7.6",
+    "license": "BSD-3-Clause OR MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/num_enum_derive/0.7.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2",
+    "version": "0.6.5",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/objc2/0.6.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-app-kit",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-app-kit/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-cloud-kit",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-cloud-kit/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-core-data",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-core-data/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-core-foundation",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-core-foundation/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-core-graphics",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-core-graphics/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-core-image",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-core-image/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-core-location",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-core-location/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-core-text",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-core-text/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-encode",
+    "version": "4.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-encode/4.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-exception-helper",
+    "version": "0.1.1",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-exception-helper/0.1.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-foundation",
+    "version": "0.3.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-foundation/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-io-surface",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-io-surface/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-osa-kit",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-osa-kit/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-quartz-core",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-quartz-core/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-ui-kit",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-ui-kit/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-uniform-type-identifiers",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-uniform-type-identifiers/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-user-notifications",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-user-notifications/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "objc2-web-kit",
+    "version": "0.3.2",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/objc2-web-kit/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "once_cell",
+    "version": "1.21.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/once_cell/1.21.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "openssl-probe",
+    "version": "0.2.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/openssl-probe/0.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "option-ext",
+    "version": "0.2.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/api/v1/crates/option-ext/0.2.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "osakit",
+    "version": "0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/osakit/0.3.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "pango",
+    "version": "0.22.9",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/pango/0.22.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "pango-sys",
+    "version": "0.22.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/pango-sys/0.22.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "parking",
+    "version": "2.2.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/parking/2.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "parking_lot",
+    "version": "0.12.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/parking_lot/0.12.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "parking_lot_core",
+    "version": "0.9.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/parking_lot_core/0.9.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "percent-encoding",
+    "version": "2.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/percent-encoding/2.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "phf",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/phf/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "phf_codegen",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/phf_codegen/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "phf_generator",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/phf_generator/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "phf_macros",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/phf_macros/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "phf_shared",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/phf_shared/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "pin-project-lite",
+    "version": "0.2.19",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/pin-project-lite/0.2.19/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "pkg-config",
+    "version": "0.3.34",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/pkg-config/0.3.34/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "plist",
+    "version": "1.10.5",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/plist/1.10.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "png",
+    "version": "0.18.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/png/0.18.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "potential_utf",
+    "version": "0.1.6",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/potential_utf/0.1.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "powerfmt",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/powerfmt/0.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "precomputed-hash",
+    "version": "0.1.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/precomputed-hash/0.1.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "prettyplease",
+    "version": "0.2.37",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/prettyplease/0.2.37/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "proc-macro-crate",
+    "version": "3.5.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/proc-macro-crate/3.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "proc-macro2",
+    "version": "1.0.107",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/proc-macro2/1.0.107/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "quick-xml",
+    "version": "0.42.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/quick-xml/0.42.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "quinn",
+    "version": "0.11.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/quinn/0.11.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "quinn-proto",
+    "version": "0.11.19",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/quinn-proto/0.11.19/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "quinn-udp",
+    "version": "0.5.16",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/quinn-udp/0.5.16/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "quote",
+    "version": "1.0.47",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/quote/1.0.47/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "r-efi",
+    "version": "5.3.0",
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "source": "https://crates.io/api/v1/crates/r-efi/5.3.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "r-efi",
+    "version": "7.2.0",
+    "license": "MIT OR Apache-2.0 OR LGPL-2.1-or-later",
+    "source": "https://crates.io/api/v1/crates/r-efi/7.2.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rand",
+    "version": "0.10.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rand/0.10.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rand_core",
+    "version": "0.10.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rand_core/0.10.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rand_pcg",
+    "version": "0.10.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rand_pcg/0.10.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "raw-window-handle",
+    "version": "0.6.2",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "source": "https://crates.io/api/v1/crates/raw-window-handle/0.6.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "redox_syscall",
+    "version": "0.5.18",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/redox_syscall/0.5.18/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "redox_users",
+    "version": "0.5.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/redox_users/0.5.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "regex",
+    "version": "1.13.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/regex/1.13.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "regex-automata",
+    "version": "0.4.19",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/regex-automata/0.4.19/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "regex-syntax",
+    "version": "0.8.12",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/regex-syntax/0.8.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "reqwest",
+    "version": "0.12.28",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/reqwest/0.12.28/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "reqwest",
+    "version": "0.13.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/reqwest/0.13.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rfd",
+    "version": "0.18.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/rfd/0.18.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ring",
+    "version": "0.17.14",
+    "license": "Apache-2.0 AND ISC",
+    "source": "https://crates.io/api/v1/crates/ring/0.17.14/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustc-hash",
+    "version": "2.1.5",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/rustc-hash/2.1.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustc_version",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rustc_version/0.4.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustix",
+    "version": "1.1.6",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/rustix/1.1.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustls",
+    "version": "0.23.49",
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "source": "https://crates.io/api/v1/crates/rustls/0.23.49/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustls-native-certs",
+    "version": "0.8.5",
+    "license": "Apache-2.0 OR ISC OR MIT",
+    "source": "https://crates.io/api/v1/crates/rustls-native-certs/0.8.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustls-pki-types",
+    "version": "1.16.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rustls-pki-types/1.16.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustls-platform-verifier",
+    "version": "0.7.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rustls-platform-verifier/0.7.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustls-platform-verifier-android",
+    "version": "0.2.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rustls-platform-verifier-android/0.2.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustls-webpki",
+    "version": "0.103.17",
+    "license": "ISC",
+    "source": "https://crates.io/api/v1/crates/rustls-webpki/0.103.17/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "rustversion",
+    "version": "1.0.23",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/rustversion/1.0.23/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "ryu",
+    "version": "1.0.23",
+    "license": "Apache-2.0 OR BSL-1.0",
+    "source": "https://crates.io/api/v1/crates/ryu/1.0.23/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "same-file",
+    "version": "1.0.6",
+    "license": "Unlicense/MIT",
+    "source": "https://crates.io/api/v1/crates/same-file/1.0.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "schannel",
+    "version": "0.1.31",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/schannel/0.1.31/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "schemars",
+    "version": "0.8.22",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/schemars/0.8.22/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "schemars_derive",
+    "version": "0.8.22",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/schemars_derive/0.8.22/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "scopeguard",
+    "version": "1.2.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/scopeguard/1.2.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "security-framework",
+    "version": "3.7.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/security-framework/3.7.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "security-framework-sys",
+    "version": "2.17.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/security-framework-sys/2.17.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "selectors",
+    "version": "0.41.0",
+    "license": "MPL-2.0",
+    "source": "https://crates.io/api/v1/crates/selectors/0.41.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "semver",
+    "version": "1.0.28",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/semver/1.0.28/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde/1.0.230/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde-untagged",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde-untagged/0.1.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_core",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_core/1.0.230/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_derive",
+    "version": "1.0.230",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_derive/1.0.230/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_derive_internals",
+    "version": "0.29.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_derive_internals/0.29.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_json",
+    "version": "1.0.157",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_json/1.0.157/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_repr",
+    "version": "0.1.21",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_repr/0.1.21/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_spanned",
+    "version": "1.1.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_spanned/1.1.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_urlencoded",
+    "version": "0.7.1",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_urlencoded/0.7.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_with",
+    "version": "3.25.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_with/3.25.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serde_with_macros",
+    "version": "3.25.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serde_with_macros/3.25.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serialize-to-javascript",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serialize-to-javascript/0.1.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "serialize-to-javascript-impl",
+    "version": "0.1.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/serialize-to-javascript-impl/0.1.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "servo_arc",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/servo_arc/0.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "sha2",
+    "version": "0.11.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/sha2/0.11.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "shlex",
+    "version": "1.3.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/shlex/1.3.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "shlex",
+    "version": "2.0.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/shlex/2.0.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "simd-adler32",
+    "version": "0.3.10",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/simd-adler32/0.3.10/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "simd_cesu8",
+    "version": "1.2.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/simd_cesu8/1.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "simdutf8",
+    "version": "0.1.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/simdutf8/0.1.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "siphasher",
+    "version": "1.0.5",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/siphasher/1.0.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "slab",
+    "version": "0.4.12",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/slab/0.4.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "smallvec",
+    "version": "1.16.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/smallvec/1.16.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "socket2",
+    "version": "0.6.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/socket2/0.6.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "soup3",
+    "version": "0.9.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/soup3/0.9.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "soup3-sys",
+    "version": "0.9.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/soup3-sys/0.9.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "stable_deref_trait",
+    "version": "1.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/stable_deref_trait/1.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "static_vcruntime",
+    "version": "3.0.0",
+    "license": "MIT OR Apache-2.0 OR Zlib",
+    "source": "https://crates.io/api/v1/crates/static_vcruntime/3.0.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "string_cache",
+    "version": "0.11.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/string_cache/0.11.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "string_cache_codegen",
+    "version": "0.11.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/string_cache_codegen/0.11.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "strsim",
+    "version": "0.11.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/strsim/0.11.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "subtle",
+    "version": "2.6.1",
+    "license": "BSD-3-Clause",
+    "source": "https://crates.io/api/v1/crates/subtle/2.6.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "swift-rs",
+    "version": "1.0.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/swift-rs/1.0.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "syn",
+    "version": "2.0.119",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/syn/2.0.119/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "syn",
+    "version": "3.0.10",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/syn/3.0.10/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "sync_wrapper",
+    "version": "1.0.3",
+    "license": "Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/sync_wrapper/1.0.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "synstructure",
+    "version": "0.14.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/synstructure/0.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "system-configuration",
+    "version": "0.8.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/system-configuration/0.8.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "system-configuration-sys",
+    "version": "0.6.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/system-configuration-sys/0.6.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "system-deps",
+    "version": "7.0.8",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/system-deps/7.0.8/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "system-deps",
+    "version": "9.0.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/system-deps/9.0.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tao",
+    "version": "0.38.0",
+    "license": "Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tao/0.38.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tao-macros",
+    "version": "0.1.4",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tao-macros/0.1.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tar",
+    "version": "0.4.47",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tar/0.4.47/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "target-lexicon",
+    "version": "0.13.5",
+    "license": "Apache-2.0 WITH LLVM-exception",
+    "source": "https://crates.io/api/v1/crates/target-lexicon/0.13.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri/2.13.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-build",
+    "version": "2.8.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-build/2.8.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-codegen",
+    "version": "2.8.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-codegen/2.8.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-macros",
+    "version": "2.8.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-macros/2.8.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-plugin",
+    "version": "2.8.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-plugin/2.8.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-plugin-dialog",
+    "version": "2.9.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-plugin-dialog/2.9.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-plugin-fs",
+    "version": "2.8.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-plugin-fs/2.8.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-plugin-updater",
+    "version": "2.14.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-plugin-updater/2.14.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-runtime",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-runtime/2.13.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-runtime-wry",
+    "version": "2.14.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-runtime-wry/2.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-utils",
+    "version": "2.11.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-utils/2.11.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tauri-winres",
+    "version": "0.3.7",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tauri-winres/0.3.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tempfile",
+    "version": "3.27.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tempfile/3.27.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tendril",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tendril/0.5.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "thiserror",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/thiserror/1.0.69/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "thiserror",
+    "version": "2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/thiserror/2.0.21/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "thiserror-impl",
+    "version": "1.0.69",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/thiserror-impl/1.0.69/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "thiserror-impl",
+    "version": "2.0.21",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/thiserror-impl/2.0.21/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "time",
+    "version": "0.3.55",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/time/0.3.55/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "time-core",
+    "version": "0.1.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/time-core/0.1.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "time-macros",
+    "version": "0.2.32",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/time-macros/0.2.32/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tinystr",
+    "version": "0.8.5",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/tinystr/0.8.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tinyvec",
+    "version": "1.13.3",
+    "license": "Zlib OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/tinyvec/1.13.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tokio",
+    "version": "1.54.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tokio/1.54.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tokio-rustls",
+    "version": "0.26.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tokio-rustls/0.26.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tokio-util",
+    "version": "0.7.20",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tokio-util/0.7.20/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "toml",
+    "version": "1.2.3+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/toml/1.2.3+spec-1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "toml_datetime",
+    "version": "1.1.3+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/toml_datetime/1.1.3+spec-1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "toml_edit",
+    "version": "0.25.22+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/toml_edit/0.25.22+spec-1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "toml_parser",
+    "version": "1.1.7+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/toml_parser/1.1.7+spec-1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "toml_writer",
+    "version": "1.2.0+spec-1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/toml_writer/1.2.0+spec-1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tower",
+    "version": "0.5.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tower/0.5.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tower-http",
+    "version": "0.6.11",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tower-http/0.6.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tower-layer",
+    "version": "0.3.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tower-layer/0.3.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tower-service",
+    "version": "0.3.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tower-service/0.3.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tracing",
+    "version": "0.1.45",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tracing/0.1.45/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tracing-core",
+    "version": "0.1.37",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/tracing-core/0.1.37/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "tray-icon",
+    "version": "0.27.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/tray-icon/0.27.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "try-lock",
+    "version": "0.2.5",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/try-lock/0.2.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "typed-path",
+    "version": "0.13.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/typed-path/0.13.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "typeid",
+    "version": "1.0.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/typeid/1.0.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "typenum",
+    "version": "1.20.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/typenum/1.20.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "unicode-ident",
+    "version": "1.0.27",
+    "license": "(MIT OR Apache-2.0) AND Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/unicode-ident/1.0.27/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "unicode-segmentation",
+    "version": "1.14.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/unicode-segmentation/1.14.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "untrusted",
+    "version": "0.9.0",
+    "license": "ISC",
+    "source": "https://crates.io/api/v1/crates/untrusted/0.9.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "url",
+    "version": "2.5.9",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/url/2.5.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "urlpattern",
+    "version": "0.6.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/urlpattern/0.6.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "utf8_iter",
+    "version": "1.1.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/utf8_iter/1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "utf_types",
+    "version": "1.0.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/utf_types/1.0.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "uuid",
+    "version": "1.29.3",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/uuid/1.29.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "version-compare",
+    "version": "0.2.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/version-compare/0.2.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "version_check",
+    "version": "0.9.5",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/version_check/0.9.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "vswhom",
+    "version": "0.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/vswhom/0.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "vswhom-sys",
+    "version": "0.1.3",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/vswhom-sys/0.1.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "walkdir",
+    "version": "2.5.1",
+    "license": "Unlicense/MIT",
+    "source": "https://crates.io/api/v1/crates/walkdir/2.5.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "want",
+    "version": "0.3.2",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/want/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasi",
+    "version": "0.11.1+wasi-snapshot-preview1",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/wasi/0.11.1+wasi-snapshot-preview1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasip2",
+    "version": "1.0.4+wasi-0.2.12",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/wasip2/1.0.4+wasi-0.2.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-bindgen",
+    "version": "0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-bindgen/0.2.130/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-bindgen-futures",
+    "version": "0.4.80",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-bindgen-futures/0.4.80/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-bindgen-macro",
+    "version": "0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-bindgen-macro/0.2.130/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-bindgen-macro-support",
+    "version": "0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-bindgen-macro-support/0.2.130/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-bindgen-shared",
+    "version": "0.2.130",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-bindgen-shared/0.2.130/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-streams",
+    "version": "0.4.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-streams/0.4.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wasm-streams",
+    "version": "0.5.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/wasm-streams/0.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "web-sys",
+    "version": "0.3.107",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/web-sys/0.3.107/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "web-time",
+    "version": "1.1.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/web-time/1.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "web_atoms",
+    "version": "0.3.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/web_atoms/0.3.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webkit2gtk",
+    "version": "3.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/webkit2gtk/3.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webkit2gtk-sys",
+    "version": "3.1.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/webkit2gtk-sys/3.1.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webpki-root-certs",
+    "version": "1.0.12",
+    "license": "CDLA-Permissive-2.0",
+    "source": "https://crates.io/api/v1/crates/webpki-root-certs/1.0.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webpki-roots",
+    "version": "1.0.12",
+    "license": "CDLA-Permissive-2.0",
+    "source": "https://crates.io/api/v1/crates/webpki-roots/1.0.12/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webview2-com",
+    "version": "0.39.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/webview2-com/0.39.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webview2-com-macros",
+    "version": "0.8.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/webview2-com-macros/0.8.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "webview2-com-sys",
+    "version": "0.39.1",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/webview2-com-sys/0.39.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "whisper-rs",
+    "version": "0.16.0",
+    "license": "Unlicense",
+    "source": "https://crates.io/api/v1/crates/whisper-rs/0.16.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "whisper-rs-sys",
+    "version": "0.15.0",
+    "license": "Unlicense",
+    "source": "https://crates.io/api/v1/crates/whisper-rs-sys/0.15.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "winapi",
+    "version": "0.3.9",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/winapi/0.3.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "winapi-i686-pc-windows-gnu",
+    "version": "0.4.0",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/winapi-i686-pc-windows-gnu/0.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "winapi-util",
+    "version": "0.1.11",
+    "license": "Unlicense OR MIT",
+    "source": "https://crates.io/api/v1/crates/winapi-util/0.1.11/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "winapi-x86_64-pc-windows-gnu",
+    "version": "0.4.0",
+    "license": "MIT/Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/winapi-x86_64-pc-windows-gnu/0.4.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "window-vibrancy",
+    "version": "0.8.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/window-vibrancy/0.8.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows",
+    "version": "0.62.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows/0.62.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-collections",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-collections/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-core",
+    "version": "0.62.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-core/0.62.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-future",
+    "version": "0.3.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-future/0.3.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-implement",
+    "version": "0.60.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-implement/0.60.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-interface",
+    "version": "0.59.3",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-interface/0.59.3/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-link",
+    "version": "0.100.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-link/0.100.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-link",
+    "version": "0.101.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-link/0.101.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-link",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-link/0.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-numerics",
+    "version": "0.3.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-numerics/0.3.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-registry",
+    "version": "0.101.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-registry/0.101.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-result",
+    "version": "0.101.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-result/0.101.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-result",
+    "version": "0.4.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-result/0.4.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-strings",
+    "version": "0.101.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-strings/0.101.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-strings",
+    "version": "0.5.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-strings/0.5.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-sys",
+    "version": "0.101.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-sys/0.101.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-sys",
+    "version": "0.45.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-sys/0.45.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-sys",
+    "version": "0.52.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-sys/0.52.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-sys",
+    "version": "0.61.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-sys/0.61.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-targets",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-targets/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-targets",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-targets/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-threading",
+    "version": "0.2.1",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-threading/0.2.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows-version",
+    "version": "0.1.7",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows-version/0.1.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_aarch64_gnullvm",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_aarch64_gnullvm",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_aarch64_gnullvm/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_aarch64_msvc",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_aarch64_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_aarch64_msvc/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_i686_gnu",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_i686_gnu/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_i686_gnu",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_i686_gnu/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_i686_gnullvm",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_i686_gnullvm/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_i686_msvc",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_i686_msvc/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_i686_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_i686_msvc/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_x86_64_gnu",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_x86_64_gnu",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_x86_64_gnu/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_x86_64_gnullvm",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_x86_64_gnullvm",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_x86_64_gnullvm/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_x86_64_msvc",
+    "version": "0.42.2",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_x86_64_msvc/0.42.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "windows_x86_64_msvc",
+    "version": "0.52.6",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/windows_x86_64_msvc/0.52.6/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "winnow",
+    "version": "1.0.5",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/winnow/1.0.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "winreg",
+    "version": "0.56.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/winreg/0.56.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wit-bindgen",
+    "version": "0.57.1",
+    "license": "Apache-2.0 WITH LLVM-exception OR Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/wit-bindgen/0.57.1/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "writeable",
+    "version": "0.6.4",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/writeable/0.6.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "wry",
+    "version": "0.58.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/wry/0.58.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "x11",
+    "version": "2.21.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/x11/2.21.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "x11-dl",
+    "version": "2.21.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/x11-dl/2.21.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "xattr",
+    "version": "1.7.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://crates.io/api/v1/crates/xattr/1.7.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "yoke",
+    "version": "0.8.4",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/yoke/0.8.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "yoke-derive",
+    "version": "0.8.4",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/yoke-derive/0.8.4/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zerofrom",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/zerofrom/0.1.8/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zerofrom-derive",
+    "version": "0.1.8",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/zerofrom-derive/0.1.8/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zeroize",
+    "version": "1.9.2",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/zeroize/1.9.2/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zeroize_derive",
+    "version": "1.5.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://crates.io/api/v1/crates/zeroize_derive/1.5.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zerotrie",
+    "version": "0.2.5",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/zerotrie/0.2.5/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zerovec",
+    "version": "0.11.9",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/zerovec/0.11.9/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zerovec-derive",
+    "version": "0.11.7",
+    "license": "Unicode-3.0",
+    "source": "https://crates.io/api/v1/crates/zerovec-derive/0.11.7/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zip",
+    "version": "9.10.0",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/zip/9.10.0/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zlib-rs",
+    "version": "0.6.10",
+    "license": "Zlib",
+    "source": "https://crates.io/api/v1/crates/zlib-rs/0.6.10/download"
+  },
+  {
+    "kind": "cargo",
+    "name": "zmij",
+    "version": "1.0.23",
+    "license": "MIT",
+    "source": "https://crates.io/api/v1/crates/zmij/1.0.23/download"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/aix-ppc64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/aix-ppc64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/android-arm",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/android-arm/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/android-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/android-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/android-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/android-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/darwin-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/darwin-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/darwin-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/darwin-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/freebsd-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/freebsd-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/freebsd-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/freebsd-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-arm",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-arm/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-ia32",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-ia32/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-loong64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-loong64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-mips64el",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-mips64el/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-ppc64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-ppc64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-riscv64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-riscv64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-s390x",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-s390x/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/linux-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/linux-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/netbsd-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/netbsd-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/netbsd-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/netbsd-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/openbsd-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/openbsd-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/openbsd-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/openbsd-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/openharmony-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/openharmony-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/sunos-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/sunos-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/win32-arm64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/win32-arm64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/win32-ia32",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/win32-ia32/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@esbuild/win32-x64",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@esbuild/win32-x64/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@jridgewell/sourcemap-codec",
+    "version": "1.6.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@jridgewell/sourcemap-codec/v/1.6.0"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-android-arm-eabi",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-android-arm-eabi/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-android-arm64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-android-arm64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-android-x64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-android-x64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-darwin-arm64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-darwin-arm64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-darwin-x64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-darwin-x64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-freebsd-arm64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-freebsd-arm64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-freebsd-x64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-freebsd-x64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-arm-gnueabihf",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-arm-gnueabihf/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-arm-musleabihf",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-arm-musleabihf/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-arm64-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-arm64-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-arm64-musl",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-arm64-musl/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-loong64-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-loong64-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-loong64-musl",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-loong64-musl/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-ppc64-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-ppc64-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-ppc64-musl",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-ppc64-musl/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-riscv64-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-riscv64-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-riscv64-musl",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-riscv64-musl/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-s390x-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-s390x-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-x64-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-x64-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-linux-x64-musl",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-linux-x64-musl/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-openbsd-x64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-openbsd-x64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-openharmony-arm64",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-openharmony-arm64/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-win32-arm64-msvc",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-win32-arm64-msvc/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-win32-ia32-msvc",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-win32-ia32-msvc/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-win32-x64-gnu",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-win32-x64-gnu/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@rollup/rollup-win32-x64-msvc",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@rollup/rollup-win32-x64-msvc/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@standard-schema/spec",
+    "version": "1.1.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@standard-schema/spec/v/1.1.0"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/api",
+    "version": "2.13.0",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/api/v/2.13.0"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-darwin-arm64",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-darwin-arm64/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-darwin-x64",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-darwin-x64/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-linux-arm-gnueabihf",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-arm-gnueabihf/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-linux-arm64-gnu",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-arm64-gnu/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-linux-arm64-musl",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-arm64-musl/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-linux-riscv64-gnu",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-riscv64-gnu/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-linux-x64-gnu",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-x64-gnu/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-linux-x64-musl",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-linux-x64-musl/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-win32-arm64-msvc",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-win32-arm64-msvc/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-win32-ia32-msvc",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-win32-ia32-msvc/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/cli-win32-x64-msvc",
+    "version": "2.13.1",
+    "license": "Apache-2.0 OR MIT",
+    "source": "https://www.npmjs.com/package/@tauri-apps/cli-win32-x64-msvc/v/2.13.1"
+  },
+  {
+    "kind": "npm",
+    "name": "@tauri-apps/plugin-dialog",
+    "version": "2.9.0",
+    "license": "MIT OR Apache-2.0",
+    "source": "https://www.npmjs.com/package/@tauri-apps/plugin-dialog/v/2.9.0"
+  },
+  {
+    "kind": "npm",
+    "name": "@types/chai",
+    "version": "5.2.3",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@types/chai/v/5.2.3"
+  },
+  {
+    "kind": "npm",
+    "name": "@types/deep-eql",
+    "version": "4.0.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@types/deep-eql/v/4.0.2"
+  },
+  {
+    "kind": "npm",
+    "name": "@types/estree",
+    "version": "1.0.11",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@types/estree/v/1.0.11"
+  },
+  {
+    "kind": "npm",
+    "name": "@types/react",
+    "version": "19.3.4",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@types/react/v/19.3.4"
+  },
+  {
+    "kind": "npm",
+    "name": "@types/react-dom",
+    "version": "19.3.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@types/react-dom/v/19.3.0"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/expect",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/expect/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/mocker",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/mocker/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/pretty-format",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/pretty-format/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/runner",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/runner/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/snapshot",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/snapshot/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/spy",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/spy/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "@vitest/utils",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/@vitest/utils/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "assertion-error",
+    "version": "2.0.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/assertion-error/v/2.0.1"
+  },
+  {
+    "kind": "npm",
+    "name": "chai",
+    "version": "6.3.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/chai/v/6.3.0"
+  },
+  {
+    "kind": "npm",
+    "name": "convert-source-map",
+    "version": "2.0.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/convert-source-map/v/2.0.0"
+  },
+  {
+    "kind": "npm",
+    "name": "csstype",
+    "version": "3.2.4",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/csstype/v/3.2.4"
+  },
+  {
+    "kind": "npm",
+    "name": "es-module-lexer",
+    "version": "2.3.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/es-module-lexer/v/2.3.2"
+  },
+  {
+    "kind": "npm",
+    "name": "esbuild",
+    "version": "0.28.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/esbuild/v/0.28.2"
+  },
+  {
+    "kind": "npm",
+    "name": "estree-walker",
+    "version": "3.0.3",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/estree-walker/v/3.0.3"
+  },
+  {
+    "kind": "npm",
+    "name": "expect-type",
+    "version": "1.4.0",
+    "license": "Apache-2.0",
+    "source": "https://www.npmjs.com/package/expect-type/v/1.4.0"
+  },
+  {
+    "kind": "npm",
+    "name": "fdir",
+    "version": "6.5.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/fdir/v/6.5.0"
+  },
+  {
+    "kind": "npm",
+    "name": "fsevents",
+    "version": "2.3.3",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/fsevents/v/2.3.3"
+  },
+  {
+    "kind": "npm",
+    "name": "magic-string",
+    "version": "0.30.21",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/magic-string/v/0.30.21"
+  },
+  {
+    "kind": "npm",
+    "name": "nanoid",
+    "version": "3.3.20",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/nanoid/v/3.3.20"
+  },
+  {
+    "kind": "npm",
+    "name": "obug",
+    "version": "2.2.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/obug/v/2.2.1"
+  },
+  {
+    "kind": "npm",
+    "name": "pathe",
+    "version": "2.0.3",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/pathe/v/2.0.3"
+  },
+  {
+    "kind": "npm",
+    "name": "picocolors",
+    "version": "1.1.1",
+    "license": "ISC",
+    "source": "https://www.npmjs.com/package/picocolors/v/1.1.1"
+  },
+  {
+    "kind": "npm",
+    "name": "picomatch",
+    "version": "4.0.7",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/picomatch/v/4.0.7"
+  },
+  {
+    "kind": "npm",
+    "name": "postcss",
+    "version": "8.5.35",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/postcss/v/8.5.35"
+  },
+  {
+    "kind": "npm",
+    "name": "react",
+    "version": "19.3.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/react/v/19.3.1"
+  },
+  {
+    "kind": "npm",
+    "name": "react-dom",
+    "version": "19.3.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/react-dom/v/19.3.1"
+  },
+  {
+    "kind": "npm",
+    "name": "rollup",
+    "version": "4.71.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/rollup/v/4.71.1"
+  },
+  {
+    "kind": "npm",
+    "name": "scheduler",
+    "version": "0.28.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/scheduler/v/0.28.0"
+  },
+  {
+    "kind": "npm",
+    "name": "siginfo",
+    "version": "2.0.0",
+    "license": "ISC",
+    "source": "https://www.npmjs.com/package/siginfo/v/2.0.0"
+  },
+  {
+    "kind": "npm",
+    "name": "source-map-js",
+    "version": "1.3.0",
+    "license": "BSD-3-Clause",
+    "source": "https://www.npmjs.com/package/source-map-js/v/1.3.0"
+  },
+  {
+    "kind": "npm",
+    "name": "stackback",
+    "version": "0.0.2",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/stackback/v/0.0.2"
+  },
+  {
+    "kind": "npm",
+    "name": "std-env",
+    "version": "4.3.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/std-env/v/4.3.0"
+  },
+  {
+    "kind": "npm",
+    "name": "tinybench",
+    "version": "2.9.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/tinybench/v/2.9.0"
+  },
+  {
+    "kind": "npm",
+    "name": "tinyexec",
+    "version": "1.5.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/tinyexec/v/1.5.1"
+  },
+  {
+    "kind": "npm",
+    "name": "tinyglobby",
+    "version": "0.2.17",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/tinyglobby/v/0.2.17"
+  },
+  {
+    "kind": "npm",
+    "name": "tinyrainbow",
+    "version": "3.2.1",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/tinyrainbow/v/3.2.1"
+  },
+  {
+    "kind": "npm",
+    "name": "typescript",
+    "version": "5.9.3",
+    "license": "Apache-2.0",
+    "source": "https://www.npmjs.com/package/typescript/v/5.9.3"
+  },
+  {
+    "kind": "npm",
+    "name": "typescript",
+    "version": "6.0.3",
+    "license": "Apache-2.0",
+    "source": "https://www.npmjs.com/package/typescript/v/6.0.3"
+  },
+  {
+    "kind": "npm",
+    "name": "vite",
+    "version": "7.3.8",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/vite/v/7.3.8"
+  },
+  {
+    "kind": "npm",
+    "name": "vitest",
+    "version": "4.1.12",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/vitest/v/4.1.12"
+  },
+  {
+    "kind": "npm",
+    "name": "why-is-node-running",
+    "version": "2.3.0",
+    "license": "MIT",
+    "source": "https://www.npmjs.com/package/why-is-node-running/v/2.3.0"
+  },
+  {
+    "kind": "npm",
+    "name": "yaml",
+    "version": "2.9.1",
+    "license": "ISC",
+    "source": "https://www.npmjs.com/package/yaml/v/2.9.1"
+  }
+]

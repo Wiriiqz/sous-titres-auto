@@ -1,0 +1,14 @@
+.about-home { position: fixed; top: 20px; right: 24px; z-index: 1; }
+.about {
+  margin: auto; width: min(660px, 90vw); max-height: 90vh; padding: 26px;
+  color: #eef0f6; background: #191c24; border: 1px solid #444a58;
+  border-radius: 16px; text-align: left; font-size: 14px; line-height: 1.5;
+}
+.about::backdrop { background: #06080eb8; }
+.about form { float: right; }
+.about p { margin: 12px 0; color: #c1c6d4; }
+.about h3 { margin-top: 20px; }
+.about input { width: 100%; padding: 10px; background: #101218; color: inherit; border: 1px solid #626979; border-radius: 6px; }
+.about ul { list-style: none; padding: 0; max-height: 30vh; overflow-y: auto; user-select: text; }
+.about li { padding: 10px 0; border-top: 1px solid #383d4b; overflow-wrap: anywhere; }
+.about li small { display: block; color: #b6bfd5; }

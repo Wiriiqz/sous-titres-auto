@@ -1,3 +1,4 @@
+import { About } from "./components/About";
 import { useCallback, useRef, useState } from "react";
 import { ImportScreen } from "./components/ImportScreen";
 import { VideoPlayer } from "./components/VideoPlayer";
@@ -30,15 +31,18 @@ export default function App() {
     try {
       const picked = await pickVideo();
       if (picked) load(picked);
-    } catch (e) {
-      setError(`Impossible d'ouvrir le fichier : ${String(e)}`);
+    } catch {
+      setError("Impossible d’ouvrir le fichier. Vérifie les droits de lecture.");
     }
   }, [load]);
 
   const handleDrop = useCallback(
     (paths: string[]) => {
       const first = paths.find(isVideoPath);
-      if (first) load(toLoadedVideo(first));
+      if (first) {
+        try { load(toLoadedVideo(first)); }
+        catch { setError("Sélectionne un fichier vidéo local."); }
+      }
       else setError("Ce fichier n'est pas une vidéo prise en charge.");
     },
     [load],
@@ -50,7 +54,7 @@ export default function App() {
     transcription?.segments.find((s) => currentTime >= s.start && currentTime < s.end)?.text ?? null;
 
   if (!video) {
-    return <ImportScreen hovering={hovering} error={error} onPick={handlePick} />;
+    return <><About home /><ImportScreen hovering={hovering} error={error} onPick={handlePick} /></>;
   }
 
   return (
@@ -68,6 +72,7 @@ export default function App() {
           </button>
         </nav>
         <div className="topbar__actions">
+          <About />
           <button className="btn" onClick={handlePick}>
             Changer de vidéo
           </button>

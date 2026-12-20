@@ -1,8 +1,8 @@
 //! Transcription hors ligne avec whisper.cpp (via whisper-rs).
 //! Produit des mots horodatés (en secondes), au format attendu par `@app/subtitle-core`.
 
-use std::sync::atomic::{AtomicBool, Ordering};
 use std::sync::Arc;
+use std::sync::atomic::{AtomicBool, Ordering};
 
 use serde::Serialize;
 use tauri::{AppHandle, Emitter, State};
@@ -97,7 +97,13 @@ pub fn tokens_to_words(tokens: &[RawToken]) -> Vec<Word> {
             }
             _ => {
                 flush(cur.take(), &mut out);
-                cur = Some(Acc { bytes: t.bytes.clone(), t0: t.t0, t1: t.t1, p_sum: t.p, n: 1 });
+                cur = Some(Acc {
+                    bytes: t.bytes.clone(),
+                    t0: t.t0,
+                    t1: t.t1,
+                    p_sum: t.p,
+                    n: 1,
+                });
             }
         }
     }
@@ -116,21 +122,20 @@ pub fn tokens_to_words(tokens: &[RawToken]) -> Vec<Word> {
 }
 
 /// Cœur de la transcription, indépendant de Tauri (testable seul).
-pub fn transcribe_audio(
-    model: &std::path::Path,
+fn transcribe_audio(
+    ctx: &WhisperContext,
     audio: &[f32],
     language: Option<&str>,
     on_progress: impl FnMut(i32) + 'static,
     cancel: Arc<AtomicBool>,
 ) -> AppResult<(String, Vec<Word>, Vec<RawSegment>)> {
-    let ctx = WhisperContext::new_with_params(
-        model.to_str().ok_or_else(|| AppError::msg("Chemin du modèle invalide."))?,
-        WhisperContextParameters::default(),
-    )?;
     let mut state = ctx.create_state()?;
 
     let mut params = FullParams::new(SamplingStrategy::Greedy { best_of: 1 });
-    let threads = std::thread::available_parallelism().map(|n| n.get()).unwrap_or(4).min(8);
+    let threads = std::thread::available_parallelism()
+        .map(|n| n.get())
+        .unwrap_or(4)
+        .min(8);
     params.set_n_threads(threads as i32);
     params.set_language(Some(language.unwrap_or("auto")));
     params.set_token_timestamps(true);
@@ -157,10 +162,15 @@ pub fn transcribe_audio(
         segments.push(RawSegment {
             start: seg.start_timestamp() as f64 / 100.0,
             end: seg.end_timestamp() as f64 / 100.0,
-            text: seg.to_str_lossy().map(|s| s.trim().to_string()).unwrap_or_default(),
+            text: seg
+                .to_str_lossy()
+                .map(|s| s.trim().to_string())
+                .unwrap_or_default(),
         });
         for i in 0..seg.n_tokens() {
-            let Some(tok) = seg.get_token(i) else { continue };
+            let Some(tok) = seg.get_token(i) else {
+                continue;
+            };
             // Les jetons spéciaux ([_BEG_], horodatages, fin de texte...) ont un id >= EOT.
             if tok.token_id() >= eot {
                 continue;
@@ -174,7 +184,9 @@ pub fn transcribe_audio(
             });
         }
     }
-    let language = whisper_rs::get_lang_str(state.full_lang_id_from_state()).unwrap_or("?").to_string();
+    let language = whisper_rs::get_lang_str(state.full_lang_id_from_state())
+        .unwrap_or("?")
+        .to_string();
     Ok((language, tokens_to_words(&tokens), segments))
 }
 
@@ -195,23 +207,66 @@ fn run(
     }
 
     emit("audio", 0);
-    let audio = ffmpeg::extract_audio(video_path, &cancel)?;
-    let duration = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
-    emit("model", 0);
-
-    let progress_app = app.clone();
-    let (language, words, segments) = transcribe_audio(
-        &model,
-        &audio,
-        language,
-        move |p| {
-            let _ = progress_app.emit("transcribe-progress", Progress { stage: "transcribe", percent: p });
-        },
-        cancel,
-    )?;
+    let mut context = None;
+    let mut words = Vec::new();
+    let mut segments = Vec::new();
+    let mut offset = 0.0;
+    let mut detected = String::new();
+    let duration = ffmpeg::stream_audio(video_path, &cancel, |audio| {
+        if context.is_none() {
+            emit("model", 0);
+            context = Some(WhisperContext::new_with_params(
+                model
+                    .to_str()
+                    .ok_or_else(|| AppError::msg("Chemin du modèle invalide."))?,
+                WhisperContextParameters::default(),
+            )?);
+        }
+        let ctx = context
+            .as_ref()
+            .ok_or_else(|| AppError::msg("Modèle indisponible."))?;
+        let progress_app = app.clone();
+        let (lang, mut part, mut raw) = transcribe_audio(
+            ctx,
+            audio,
+            language,
+            move |percent| {
+                let _ = progress_app.emit(
+                    "transcribe-progress",
+                    Progress {
+                        stage: "transcribe",
+                        percent,
+                    },
+                );
+            },
+            cancel.clone(),
+        )?;
+        if detected.is_empty() {
+            detected = lang;
+        }
+        let length = audio.len() as f64 / ffmpeg::SAMPLE_RATE as f64;
+        for w in &mut part {
+            w.start = offset + w.start.clamp(0.0, length);
+            w.end = offset + w.end.clamp(0.0, length);
+        }
+        for seg in &mut raw {
+            seg.start = offset + seg.start.clamp(0.0, length);
+            seg.end = offset + seg.end.clamp(0.0, length);
+        }
+        words.extend(part);
+        segments.extend(raw);
+        offset += length;
+        Ok(())
+    })?;
+    let language = detected;
     emit("transcribe", 100);
 
-    Ok(Transcription { language, duration, words, segments })
+    Ok(Transcription {
+        language,
+        duration,
+        words,
+        segments,
+    })
 }
 
 /// Lance la transcription d'une vidéo. Émet l'événement `transcribe-progress`.
@@ -229,7 +284,9 @@ pub async fn transcribe(
         run(&app, &video_path, &model, language.as_deref(), cancel)
     })
     .await
-    .map_err(|e| AppError::msg(e.to_string()))?
+    .map_err(|_| {
+        AppError::msg("La transcription a été interrompue. Réessaie avec un modèle plus petit.")
+    })?
 }
 
 #[tauri::command]
@@ -242,7 +299,12 @@ mod tests {
     use super::*;
 
     fn tok(s: &[u8], t0: i64, t1: i64) -> RawToken {
-        RawToken { bytes: s.to_vec(), t0, t1, p: 0.9 }
+        RawToken {
+            bytes: s.to_vec(),
+            t0,
+            t1,
+            p: 0.9,
+        }
     }
 
     #[test]
@@ -284,18 +346,16 @@ mod tests {
         let model = std::env::var("WHISPER_TEST_MODEL").expect("WHISPER_TEST_MODEL");
         let video = std::env::var("WHISPER_TEST_VIDEO").expect("WHISPER_TEST_VIDEO");
         let cancel = Arc::new(AtomicBool::new(false));
-        let audio = ffmpeg::extract_audio(&video, &cancel).unwrap();
-        let t = std::time::Instant::now();
-        let (lang, words, segments) =
-            transcribe_audio(std::path::Path::new(&model), &audio, None, |_| {}, cancel).unwrap();
-        println!("langue={lang} durée audio={:.1}s calcul={:.1}s", audio.len() as f64 / 16000.0, t.elapsed().as_secs_f64());
-        for s in &segments {
-            println!("[{:.2} - {:.2}] {}", s.start, s.end, s.text);
-        }
-        for w in &words {
-            println!("  {:>6.2} {:>6.2} {:.2} {}", w.start, w.end, w.confidence, w.text);
-        }
-        assert!(!words.is_empty());
+        let ctx =
+            WhisperContext::new_with_params(&model, WhisperContextParameters::default()).unwrap();
+        let mut count = 0;
+        ffmpeg::stream_audio(&video, &cancel, |audio| {
+            let (_, words, _) = transcribe_audio(&ctx, audio, None, |_| {}, cancel.clone())?;
+            count += words.len();
+            Ok(())
+        })
+        .unwrap();
+        assert!(count > 0);
     }
 
     #[test]

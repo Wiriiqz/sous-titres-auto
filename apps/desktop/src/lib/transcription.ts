@@ -56,7 +56,7 @@ export const LANGUAGES: { code: string; label: string }[] = [
 export const STAGE_LABELS: Record<Stage, string> = {
   audio: "Extraction de l'audio…",
   model: "Chargement du modèle…",
-  transcribe: "Transcription…",
+  transcribe: "Transcription du bloc en cours…",
 };
 
 export const listModels = () => invoke<ModelStatus[]>("list_models");

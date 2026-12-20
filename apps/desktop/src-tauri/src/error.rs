@@ -7,13 +7,13 @@ pub enum AppError {
     Message(String),
     #[error("Opération annulée.")]
     Cancelled,
-    #[error("Erreur de fichier : {0}")]
+    #[error("Accès au fichier impossible. Vérifie les droits de lecture et l’espace disponible.")]
     Io(#[from] std::io::Error),
-    #[error("Erreur réseau : {0}")]
+    #[error("Téléchargement impossible. Vérifie ta connexion et réessaie.")]
     Http(#[from] reqwest::Error),
-    #[error("Erreur Whisper : {0}")]
+    #[error("Transcription impossible. Essaie un modèle plus petit ou vérifie la piste audio.")]
     Whisper(#[from] whisper_rs::WhisperError),
-    #[error("Erreur interne : {0}")]
+    #[error("Impossible d’accéder aux données de l’application.")]
     Tauri(#[from] tauri::Error),
 }
 
