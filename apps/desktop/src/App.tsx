@@ -3,10 +3,12 @@ import { useCallback, useRef, useState } from "react";
 import { ImportScreen } from "./components/ImportScreen";
 import { VideoPlayer } from "./components/VideoPlayer";
 import { TranscribePanel } from "./components/TranscribePanel";
+import { listen } from "@tauri-apps/api/event";
 import { invoke } from "@tauri-apps/api/core";
 import {
   DEFAULT_STYLE,
   segmentWords,
+  toASS,
   toSRT,
   toVTT,
   type VideoInfo,
@@ -36,6 +38,7 @@ export default function App() {
   const [tab, select] = useState<Tab>("Transcrire");
   const [time, tick] = useState(0);
   const [error, fail] = useState("");
+  const [percent, progress] = useState<number | null>(null);
   const [notice, notify] = useState("");
   const [dirty, mark] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
@@ -108,6 +111,35 @@ export default function App() {
   }
   const sorted = [...items].sort((a, b) => a.start - b.start);
   const valid = sorted.every((c) => c.text.trim() && c.end > c.start);
+  async function renderVideo() {
+    if (!video || percent !== null) return;
+    if (!valid) {
+      fail("Corrige les segments avant l’export.");
+      return;
+    }
+    fail("");
+    notify("");
+    progress(0);
+    let release: (() => void) | undefined;
+    try {
+      release = await listen<number>("export-progress", (e) =>
+        progress(e.payload),
+      );
+      const job = {
+        input: video.path,
+        ass: toASS(sorted, style, info),
+        duration: info.duration,
+      };
+      if (await invoke<boolean>("export_mp4", { job }))
+        notify("Vidéo MP4 enregistrée.");
+    } catch (e) {
+      if (String(e).includes("annulée")) notify("Export annulé.");
+      else fail(typeof e === "string" ? e : "Impossible de créer la vidéo.");
+    } finally {
+      release?.();
+      progress(null);
+    }
+  }
   async function save(ext: "stproj" | "srt" | "vtt") {
     if (!video) return;
     fail("");
@@ -172,6 +204,26 @@ export default function App() {
         <button className="btn" onClick={() => save("vtt")}>
           VTT
         </button>
+        {percent === null ? (
+          <button
+            className="btn btn--primary"
+            disabled={!info.duration}
+            onClick={renderVideo}
+          >
+            Exporter MP4
+          </button>
+        ) : (
+          <button
+            className="btn"
+            onClick={() =>
+              void invoke("cancel_export").catch(() =>
+                fail("Annulation impossible."),
+              )
+            }
+          >
+            Annuler · {percent}%
+          </button>
+        )}
         <About />
       </header>
       <main className="workspace">
@@ -191,6 +243,14 @@ export default function App() {
               )
             }
           />
+          {percent !== null && (
+            <progress
+              style={{ width: "100%" }}
+              value={percent}
+              max={100}
+              aria-label="Export MP4"
+            />
+          )}
           <div className="row meta">
             <span>
               {formatDuration(time)} / {formatDuration(info.duration)}

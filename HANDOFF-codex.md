@@ -30,3 +30,9 @@ Sous Windows, 7 tests Rust passent et le test ignoré a été exécuté séparé
 App.tsx, Editor.tsx, VideoPlayer.tsx, lib/project.ts et project.rs ajoutent édition des textes et temps, recherche, ajout et suppression, cinq styles, export SRT/VTT et projets .stproj. Le projet référence le fichier source local. Les corrections retirent les temps de mots devenus obsolètes. Rendu libass à la pause, approximation CSS pendant la lecture. Cette branche intègre directement subtitle-core depuis la PR commerciale et recoupe le travail de claude/m1-subtitle-core.
 
 Tests Windows réussis, 16 moteur, 7 Rust et 2 Node. Compilation, audit et production réelle d’une image ASS transparente vérifiés. À vérifier manuellement, la réouverture sur les deux OS, les substitutions de polices et la fluidité sur PC modeste.
+
+## M4 — Export MP4 local avec progression et annulation
+
+App.tsx, src-tauri/src/export.rs et lib.rs ajoutent une boîte de destination native, un rendu ASS sans filigrane, Media Foundation sur Windows et VideoToolbox sur macOS. La piste audio AAC est facultative. Le résultat temporaire remplace la destination seulement après réussite. La source est protégée.
+
+Tests Windows réussis, 9 tests Rust avec export réel du clip synthétique de 310 s, 16 moteur, 2 Node, compilation et licences. À vérifier manuellement, annulation en cours sur disque lent, compatibilité VideoToolbox et synchronisation sur supports variés.
