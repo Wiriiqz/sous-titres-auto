@@ -1,6 +1,8 @@
 import { useCallback, useRef, useState } from "react";
 import { ImportScreen } from "./components/ImportScreen";
 import { VideoPlayer } from "./components/VideoPlayer";
+import { TranscribePanel } from "./components/TranscribePanel";
+import type { Transcription } from "./lib/transcription";
 import { formatDuration, isVideoPath, pickVideo, toLoadedVideo, type LoadedVideo } from "./lib/video";
 import { useFileDrop } from "./lib/useFileDrop";
 import "./App.css";
@@ -12,11 +14,15 @@ export default function App() {
   const [duration, setDuration] = useState<number>(NaN);
   const [error, setError] = useState<string | null>(null);
   const [tab, setTab] = useState<Tab>("subtitles");
+  const [transcription, setTranscription] = useState<Transcription | null>(null);
+  const [currentTime, setCurrentTime] = useState(0);
   const videoRef = useRef<HTMLVideoElement>(null);
 
   const load = useCallback((next: LoadedVideo) => {
     setError(null);
     setDuration(NaN);
+    setTranscription(null);
+    setCurrentTime(0);
     setVideo(next);
   }, []);
 
@@ -39,6 +45,9 @@ export default function App() {
   );
 
   const hovering = useFileDrop(handleDrop);
+
+  const currentCaption =
+    transcription?.segments.find((s) => currentTime >= s.start && currentTime < s.end)?.text ?? null;
 
   if (!video) {
     return <ImportScreen hovering={hovering} error={error} onPick={handlePick} />;
@@ -74,6 +83,8 @@ export default function App() {
             ref={videoRef}
             src={video.src}
             onLoaded={setDuration}
+            onTimeUpdate={setCurrentTime}
+            caption={currentCaption}
             onError={() => setError("Cette vidéo ne peut pas être lue ici. Essaie un MP4 (H.264).")}
           />
           {error && <p className="banner banner--error">{error}</p>}
@@ -81,13 +92,15 @@ export default function App() {
 
         <aside className="workspace__panel">
           {tab === "subtitles" ? (
-            <>
-              <h2>Sous-titres</h2>
-              <button className="btn btn--primary btn--block" disabled title="Arrive à l'étape M1">
-                Générer les sous-titres
-              </button>
-              <p className="muted">La transcription hors ligne avec Whisper arrive à la prochaine étape.</p>
-            </>
+            <TranscribePanel
+              videoPath={video.path}
+              transcription={transcription}
+              currentTime={currentTime}
+              onResult={setTranscription}
+              onSeek={(t) => {
+                if (videoRef.current) videoRef.current.currentTime = t;
+              }}
+            />
           ) : (
             <>
               <h2>Montage</h2>

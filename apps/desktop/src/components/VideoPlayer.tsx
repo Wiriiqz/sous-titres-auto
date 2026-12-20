@@ -2,13 +2,15 @@ import { forwardRef } from "react";
 
 interface Props {
   src: string;
+  /** Texte affiché en aperçu par-dessus la vidéo. */
+  caption?: string | null;
   onTimeUpdate?: (time: number) => void;
   onLoaded?: (duration: number) => void;
   onError?: () => void;
 }
 
 export const VideoPlayer = forwardRef<HTMLVideoElement, Props>(function VideoPlayer(
-  { src, onTimeUpdate, onLoaded, onError },
+  { src, caption, onTimeUpdate, onLoaded, onError },
   ref,
 ) {
   return (
@@ -22,8 +24,10 @@ export const VideoPlayer = forwardRef<HTMLVideoElement, Props>(function VideoPla
         onLoadedMetadata={(e) => onLoaded?.(e.currentTarget.duration)}
         onError={onError}
       />
-      {/* Les sous-titres en aperçu viendront se superposer ici (étape M3). */}
-      <div className="player__overlay" aria-hidden />
+      {/* Aperçu simple. Le rendu stylé (police, couleurs, position) arrive à l'étape M3. */}
+      <div className="player__overlay" aria-hidden>
+        {caption && <span className="player__caption">{caption}</span>}
+      </div>
     </div>
   );
 });
