@@ -26,6 +26,9 @@ jobs:
     env:
       CARGO_BUILD_JOBS: 3
       MACOSX_DEPLOYMENT_TARGET: "11.0"
+      # Sans ça, whisper.cpp est optimisé pour le processeur de la machine GitHub
+      # (souvent AVX-512) et l'appli plante sur les PC des utilisateurs.
+      GGML_NATIVE: "OFF"
     steps:
       - uses: actions/checkout@v4
       - uses: pnpm/action-setup@v4
@@ -34,6 +37,12 @@ jobs:
           node-version: 24
       - run: pnpm install --frozen-lockfile
       - run: pnpm licenses:check
+      - name: Whisper portable sur x86-64 (AVX2, processeurs depuis 2013)
+        if: runner.os == 'Windows'
+        shell: bash
+        run: |
+          for flag in GGML_AVX GGML_AVX2 GGML_FMA GGML_F16C; do echo "$flag=ON" >> "$GITHUB_ENV"; done
+          for flag in GGML_AVX512 GGML_AVX512_VBMI GGML_AVX512_VNNI GGML_AVX512_BF16 GGML_AVX_VNNI GGML_AMX_TILE GGML_AMX_INT8 GGML_AMX_BF16; do echo "$flag=OFF" >> "$GITHUB_ENV"; done
       - name: Installer les outils Windows
         if: runner.os == 'Windows'
         uses: msys2/setup-msys2@v2
