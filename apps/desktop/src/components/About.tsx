@@ -1,3 +1,4 @@
+import { DiagnosticActions } from "./Diagnostic";
 import mpl from '../MPL-2.0.txt?raw';
 import { useEffect, useRef, useState } from "react";
 import { invoke } from "@tauri-apps/api/core";
@@ -44,6 +45,7 @@ export function About({ home = false }: { home?: boolean }) {
         Seuls le téléchargement des modèles et la recherche de mises à jour utilisent Internet.</p>
       <button className="btn" disabled={busy} onClick={check}>Vérifier les mises à jour</button>
       <p role="status">{status}</p>
+      <DiagnosticActions />
       <h3>Licences tierces</h3>
       <p>Les composants MPL-2.0 sont distribués sans modification. Pour obtenir leurs sources
         et leurs notices, copie l’adresse indiquée sous chaque composant dans ton navigateur.

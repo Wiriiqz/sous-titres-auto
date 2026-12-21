@@ -1,4 +1,5 @@
-import { useEffect, useState } from "react";
+import { report, Startup } from "../lib/diagnostic";
+import { useContext, useEffect, useState } from "react";
 import {
   LANGUAGES,
   STAGE_LABELS,
@@ -25,6 +26,7 @@ interface Props {
 const DEFAULT_MODEL = "base";
 
 export function TranscribePanel({ videoPath, transcription, currentTime, onResult, onSeek }: Props) {
+  const startup = useContext(Startup);
   const [models, setModels] = useState<ModelStatus[]>([]);
   const [model, setModel] = useState(DEFAULT_MODEL);
   const [language, setLanguage] = useState("auto");
@@ -41,6 +43,7 @@ export function TranscribePanel({ videoPath, transcription, currentTime, onResul
       onDownloadProgress((p) => setDownload(p.total ? Math.round((p.downloaded / p.total) * 100) : 0)),
     ];
     const listeners = subs.map(s => s.catch(() => {
+      report("Progression");
       setError("Suivi de la progression indisponible.");
       return () => {};
     }));
@@ -64,6 +67,7 @@ export function TranscribePanel({ videoPath, transcription, currentTime, onResul
   };
 
   const handleTranscribe = async () => {
+    if (!startup?.canTranscribe) return;
     setError(null);
     setProgress({ stage: "audio", percent: 0 });
     try {
@@ -102,7 +106,16 @@ export function TranscribePanel({ videoPath, transcription, currentTime, onResul
         </select>
       </label>
 
-      {selected && !selected.installed ? (
+      {!startup?.canTranscribe ? (
+        <>
+          <p className="banner banner--error" role="alert">
+            {startup
+              ? "Ce processeur Windows ne prend pas en charge AVX2. La transcription automatique est désactivée. Tu peux toujours créer tes sous-titres dans Segments."
+              : "Transcription indisponible tant que le processeur n’est pas vérifié."}
+          </p>
+          <button className="btn btn--block" disabled>Générer les sous-titres</button>
+        </>
+      ) : selected && !selected.installed ? (
         <>
           <button className="btn btn--primary btn--block" onClick={handleDownload} disabled={busy}>
             {download !== null ? `Téléchargement… ${download}%` : `Télécharger le modèle (${selected.sizeMb} Mo)`}

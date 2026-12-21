@@ -1,3 +1,4 @@
+import { report } from "./lib/diagnostic";
 import { Timeline } from "./components/Timeline";
 import {
   editedAt,
@@ -56,7 +57,14 @@ export default function App() {
   const [style, setStyle] = useState(DEFAULT_STYLE);
   const [tab, select] = useState<Tab>("Transcrire");
   const [time, tick] = useState(0);
-  const [error, fail] = useState("");
+  const [error, setError] = useState("");
+  const fail = useCallback(
+    (message: string, kind: "Projet" | "Lecture" | "Export" = "Projet") => {
+      if (message) report(kind);
+      setError(message);
+    },
+    [],
+  );
   const [percent, progress] = useState<number | null>(null);
   const [notice, notify] = useState("");
   const [dirty, mark] = useState(false);
@@ -142,7 +150,7 @@ export default function App() {
         try {
           load(paths[0]);
         } catch {
-          fail("Glisse une vidéo locale compatible.");
+          fail("Glisse une vidéo locale compatible.", "Lecture");
         }
       },
       [load],
@@ -177,7 +185,7 @@ export default function App() {
   async function renderVideo() {
     if (!video || percent !== null) return;
     if (!valid) {
-      fail("Corrige les segments avant l’export.");
+      fail("Corrige les segments avant l’export.", "Export");
       return;
     }
     fail("");
@@ -200,7 +208,11 @@ export default function App() {
         notify("Vidéo MP4 enregistrée.");
     } catch (e) {
       if (String(e).includes("annulée")) notify("Export annulé.");
-      else fail(typeof e === "string" ? e : "Impossible de créer la vidéo.");
+      else
+        fail(
+          typeof e === "string" ? e : "Impossible de créer la vidéo.",
+          "Export",
+        );
     } finally {
       release?.();
       progress(null);
@@ -285,7 +297,7 @@ export default function App() {
             className="btn"
             onClick={() =>
               void invoke("cancel_export").catch(() =>
-                fail("Annulation impossible."),
+                fail("Annulation impossible.", "Export"),
               )
             }
           >
@@ -312,6 +324,7 @@ export default function App() {
             onError={() =>
               fail(
                 "Lecture impossible. Vérifie le chemin de la vidéo ou utilise un MP4 compatible.",
+                "Lecture",
               )
             }
           />

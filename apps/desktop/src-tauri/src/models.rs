@@ -47,7 +47,7 @@ fn find(id: &str) -> AppResult<&'static ModelInfo> {
     MODELS
         .iter()
         .find(|m| m.id == id)
-        .ok_or_else(|| AppError::msg(format!("Modèle inconnu : {id}")))
+        .ok_or_else(|| AppError::msg("Modèle inconnu."))
 }
 
 pub fn models_dir(app: &AppHandle) -> AppResult<PathBuf> {

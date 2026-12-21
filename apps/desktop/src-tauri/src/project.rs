@@ -40,15 +40,19 @@ pub async fn save_text(app: tauri::AppHandle, ext: String, contents: String) -> 
     if !matches!(ext.as_str(), "stproj" | "srt" | "vtt") {
         return Err(AppError::msg("Format non pris en charge."));
     }
+    crate::diagnostic::record(&format!("Export {ext} | choix de la destination"));
     let Some(path) = destination(&app, &ext)? else {
+        crate::diagnostic::record(&format!("Export {ext} | annulé"));
         return Ok(false);
     };
     let mut tmp = tempfile::NamedTempFile::new_in(
         path.parent()
             .ok_or_else(|| AppError::msg("Dossier invalide."))?,
     )?;
+    crate::diagnostic::record(&format!("Export {ext} | écriture"));
     tmp.write_all(contents.as_bytes())?;
     tmp.persist(path).map_err(|e| e.error)?;
+    crate::diagnostic::record(&format!("Export {ext} | terminé"));
     Ok(true)
 }
 
